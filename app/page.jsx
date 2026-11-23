@@ -60,7 +60,7 @@ export default function Home() {
           <div className="lp-hero-panel">
             <HeroAscii />
             <div className="lp-hero-inner">
-              <p className="lp-hero-kicker"><span aria-hidden="true"></span>Handwork for macOS and Windows</p>
+              <a className="lp-hero-kicker" href={desktopReleaseNotes}><span className="lp-hero-kicker-tag">New</span><span className="lp-hero-kicker-text">Desktop {desktopVersion} for macOS and Windows</span><ArrowUpRight className="lp-hero-kicker-arrow" size={14} strokeWidth={1.75} aria-hidden="true" focusable="false" /></a>
               <h1 id="hero-title" className="lp-title">
                 <BlurText as="span" text="The coding agent" className="lp-title-line" delay={70} stepDuration={0.5} blur={14} distance={18} />
                 <BlurText as="span" text="that does the handwork." className="lp-title-line" delay={70} stepDuration={0.5} blur={14} distance={18} />
