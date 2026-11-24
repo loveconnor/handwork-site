@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Handwork hero film</title>
+<style>
+  @font-face { font-family: "Geist"; src: url(assets/Geist-Variable.woff2) format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Geist Mono"; src: url(assets/GeistMono-Variable.woff2) format("woff2"); font-weight: 100 900; }
+  :root {
+    --bg: #f6f5f2; --ink: #0b0b0d; --muted: #6b6b72; --blue: #1f6bff;
+    --sans: "Geist", -apple-system, "Helvetica Neue", sans-serif;
+    --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+    --t-bg: #111214; --t-fg: #e7e8ea; --t-hi: #ffffff; --t-mute: #868b94; --t-soft: #c6c9cf; --t-soft2: #a4a9b2; --t-green: #4cc36a; --t-red: #ff6b63;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 1080px; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+  #stage { position: relative; width: 1600px; height: 1080px; overflow: hidden; background: radial-gradient(1200px 620px at 50% -8%, #ffffff 0%, rgb(255 255 255 / 0) 70%), var(--bg); }
+  #stage > * { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+
+  /* Intro lockup */
+  #intro { width: 1600px; height: 1080px; display: flex; align-items: center; justify-content: center; gap: 26px; }
+  #intro svg { width: 92px; height: 92px; overflow: visible; }
+  #intro .name { font-size: 76px; font-weight: 600; letter-spacing: -.05em; line-height: 1; }
+
+  /* Scene headings */
+  .head { width: 1600px; top: 70px !important; text-align: center; }
+  .head .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 14px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .head .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+  .head .title { margin-top: 14px; font-size: 68px; font-weight: 600; line-height: 1.04; letter-spacing: -.048em; }
+  .head .sub { margin-top: 14px; font-size: 23px; line-height: 1.3; letter-spacing: -.012em; color: var(--muted); }
+  .head .lockup { display: inline-flex; align-items: center; gap: 11px; font-size: 25px; font-weight: 600; letter-spacing: -.035em; }
+  .head .lockup svg { width: 30px; height: 30px; }
+  .head .lockup::before { display: none; }
+  #fade { width: 1600px; height: 1080px; background: var(--bg); z-index: 9; }
+  .head.final { top: 62px !important; }
+  .head.final .title { margin-top: 18px; }
+
+  /* Windows */
+  .device { transform-origin: 0 0; }
+  .win { border-radius: 13px; overflow: hidden; box-shadow: 0 0 0 1px rgb(11 11 13 / .1), 0 50px 100px -30px rgb(16 18 28 / .34), 0 22px 44px -22px rgb(16 18 28 / .26); }
+  .lights { position: absolute; display: flex; gap: 8px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .18); }
+  .lights i:nth-child(1) { background: #ff5f57; } .lights i:nth-child(2) { background: #febc2e; } .lights i:nth-child(3) { background: #28c840; }
+
+  /* Terminal */
+  #term { width: 1280px; height: 770px; }
+  #term .win { position: relative; width: 100%; height: 100%; background: var(--t-bg); box-shadow: 0 0 0 1px rgb(0 0 0 / .5), inset 0 0 0 1px rgb(255 255 255 / .06), 0 50px 100px -30px rgb(16 18 28 / .45), 0 22px 44px -22px rgb(16 18 28 / .32); }
+  #term .bar { position: absolute; inset: 0 0 auto 0; height: 46px; display: flex; align-items: center; justify-content: center; font-size: 13.5px; font-weight: 500; color: #8e939c; letter-spacing: -.005em; }
+  #term .lights { left: 18px; top: 17px; }
+  #term .view { position: absolute; left: 100px; right: 100px; top: 64px; height: 540px; overflow: hidden; }
+  #term pre, #term .line { font-family: var(--mono); font-size: 18px; line-height: 27px; height: 27px; white-space: pre; color: var(--t-fg); }
+  #term .line.c { text-align: center; }
+  #term .hi { color: var(--t-hi); } #term .b { color: var(--t-hi); font-weight: 600; } #term .m { color: var(--t-mute); }
+  #term .s { color: var(--t-soft); } #term .s2 { color: var(--t-soft2); } #term .g { color: var(--t-green); } #term .r { color: var(--t-red); }
+  #term .composer { position: absolute; left: 100px; right: 100px; bottom: 62px; height: 81px; background: #26272b; display: flex; align-items: center; padding: 0 11px; }
+  #term .status { position: absolute; left: 100px; bottom: 26px; padding-left: 11px; }
+  #term .cursor { display: inline-block; width: 10.8px; height: 21px; margin-bottom: -4px; background: #e7e8ea; }
+
+  /* Desktop */
+  #desk { width: 1180px; height: 793px; }
+  #desk .win { position: relative; width: 100%; height: 100%; }
+  #desk .src { position: absolute; left: 0; top: 0; width: 2560px; height: 1720px; transform: scale(.4609375); transform-origin: 0 0; background: url(assets/desktop.png) 0 0 / 2560px 1720px no-repeat; }
+  #desk .cover { position: absolute; left: 512px; width: 1228px; background: #ffffff; }
+  #desk .gutter { position: absolute; left: 1762px; top: 84px; width: 786px; height: 1626px; background: linear-gradient(#e8dfd9, #ebe3da); }
+  #desk .panel { position: absolute; left: 1766px; top: 88px; width: 778px; height: 1616px; border-radius: 15px; background: url(assets/desktop.png) -1766px -88px / 2560px 1720px no-repeat; }
+  #desk .lights { left: 18px; top: 16px; gap: 7.5px; }
+  #desk .lights i { width: 11px; height: 11px; }
+
+  /* Phone */
+  .phone { width: 364px; height: 763px; padding: 12px; border-radius: 60px; background: linear-gradient(145deg, #2c2d32, #0e0f12 38%, #1b1c20); box-shadow: 0 0 0 1px rgb(0 0 0 / .55), inset 0 0 0 1.5px rgb(255 255 255 / .16), 0 50px 90px -28px rgb(16 18 28 / .42), 0 22px 40px -20px rgb(16 18 28 / .3); }
+  .phone .screen { position: relative; width: 340px; height: 739px; border-radius: 49px; overflow: hidden; background: #f7f7f7; }
+  .phone .src { position: absolute; left: 0; top: 0; width: 1206px; height: 2622px; transform: scale(.281924); transform-origin: 0 0; background: url(assets/phone-session.png) 0 0 / 1206px 2622px no-repeat; }
+  .phone .cover { position: absolute; left: 30px; width: 1146px; background: #f7f7f7; }
+  .phone .island { position: absolute; left: 414px; top: 40px; width: 378px; height: 110px; border-radius: 55px; background: #050506; }
+  .phone .dim { position: absolute; inset: 0; background: #000; }
+  .phone .sheet { position: absolute; left: 0; top: 220px; width: 1206px; height: 2402px; border-radius: 96px 96px 0 0; background: url(assets/phone-diff.png) 0 -220px / 1206px 2622px no-repeat; }
+  .phone .tap { position: absolute; left: 866px; top: 189px; width: 120px; height: 120px; border-radius: 50%; background: rgb(11 11 13 / .2); box-shadow: 0 0 0 3px rgb(255 255 255 / .55); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="mark" viewBox="0 0 520 520">
+    <rect x="12" y="8" width="146" height="504" rx="43" fill="#0b0b0d"/>
+    <rect x="362" y="8" width="146" height="504" rx="43" fill="#0b0b0d"/>
+    <path fill="#1f6bff" d="M 138 164 C 193 164, 226 160, 266 181 C 311 204, 316 246, 329 270 C 340 291, 349 298, 382 298 L 382 367 C 329 367, 293 349, 270 313 C 244 273, 235 231, 194 231 C 171 231, 153 238, 138 251 Z"/>
+  </symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="intro">
+    <svg viewBox="0 0 520 520">
+      <rect id="barL" x="12" y="8" width="146" height="504" rx="43" fill="#0b0b0d"/>
+      <rect id="barR" x="362" y="8" width="146" height="504" rx="43" fill="#0b0b0d"/>
+      <path id="swoosh" fill="#1f6bff" d="M 138 164 C 193 164, 226 160, 266 181 C 311 204, 316 246, 329 270 C 340 291, 349 298, 382 298 L 382 367 C 329 367, 293 349, 270 313 C 244 273, 235 231, 194 231 C 171 231, 153 238, 138 251 Z"/>
+    </svg>
+    <div class="name" id="introName">Handwork</div>
+  </div>
+
+  <div class="head" id="h1"><div class="eyebrow">Terminal</div><div class="title">Describe the change.</div><div class="sub">Handwork reads the code, makes the fix, and runs your tests.</div></div>
+  <div class="head" id="h2"><div class="eyebrow">Desktop</div><div class="title">Review every edit.</div><div class="sub">The conversation and the code changes, side by side.</div></div>
+  <div class="head" id="h3"><div class="eyebrow">Phone</div><div class="title">Check in from anywhere.</div><div class="sub">The same session and the same diff, in your pocket.</div></div>
+  <div class="head final" id="h4"><div class="eyebrow lockup" style="text-transform:none;font-family:var(--sans);color:var(--ink)"></div><div class="title">Wherever you work.</div><div class="sub">One coding agent for your terminal, desktop, and phone.</div></div>
+
+  <div class="device" id="term"><div class="win">
+    <div class="bar">handwork — forecast-api</div>
+    <div class="lights"><i></i><i></i><i></i></div>
+    <div class="view"><div id="log"></div></div>
+    <div class="composer"><pre id="composer"></pre></div>
+    <pre class="status"><span class="s">auto</span><span class="m"> · gpt-6.1-sol</span></pre>
+  </div></div>
+
+  <div class="device" id="desk"><div class="win">
+    <div class="src" id="deskSrc"><div class="gutter"></div><div class="panel" id="panel"></div></div>
+    <div class="lights"><i></i><i></i><i></i></div>
+  </div></div>
+
+  <div class="device phone" id="phoneA"><div class="screen"><div class="src" id="phoneASrc"><div class="island"></div></div></div></div>
+  <div id="fade"></div>
+  <div class="device phone" id="phoneB"><div class="screen"><div class="src">
+    <div class="dim" id="dim"></div><div class="tap" id="tap"></div><div class="sheet" id="sheet"></div><div class="island"></div>
+  </div></div></div>
+</div>
+
+<script>
+// Every visual is a pure function of time, so frames can be rendered one by one.
+const S1 = 2.2, S2 = 10.6, S3 = 18.0, S4 = 23.8, T = 28.2;
+window.DURATION = T; window.POSTER_AT = S4 + 2.2;
+
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, start, dur) => clamp((t - start) / dur);
+const out = (x) => 1 - Math.pow(1 - x, 4);            // settle in
+const inOut = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const inn = (x) => x * x * x;                         // leave
+const lin = (x) => x;
+const mix = (a, b, p) => a + (b - a) * p;
+
+// Keyframes: [time, centerX, centerY, scale, opacity, ease into this key]
+function track(keys, t) {
+  if (t <= keys[0][0]) return keys[0];
+  for (let i = 1; i < keys.length; i++) {
+    const a = keys[i - 1], b = keys[i];
+    if (t <= b[0]) { const p = (b[5] || lin)(prog(t, a[0], b[0] - a[0])); return [t, mix(a[1], b[1], p), mix(a[2], b[2], p), mix(a[3], b[3], p), mix(a[4], b[4], p)]; }
+  }
+  return keys[keys.length - 1];
+}
+function place(el, w, h, k) {
+  const [, cx, cy, s, o] = k;
+  el.style.opacity = o.toFixed(4);
+  el.style.visibility = o <= 0.001 ? 'hidden' : 'visible';
+  el.style.transform = `translate(${(cx - w * s / 2).toFixed(3)}px, ${(cy - h * s / 2).toFixed(3)}px) scale(${s.toFixed(5)})`;
+}
+function head(el, t, start, end) {
+  const kids = el.children;
+  const leave = inn(prog(t, end - .45, .45));
+  for (let i = 0; i < kids.length; i++) {
+    const p = out(prog(t, start + i * .09, .8));
+    const o = p * (1 - leave);
+    kids[i].style.opacity = o.toFixed(4);
+    kids[i].style.transform = `translateY(${((1 - p) * 20 - leave * 12).toFixed(3)}px)`;
+    kids[i].style.filter = o > .995 ? 'none' : `blur(${((1 - p) * 10 + leave * 6).toFixed(2)}px)`;
+  }
+  el.style.visibility = t < start || t > end ? 'hidden' : 'visible';
+}
+
+// ---------- Terminal ----------
+const PROMPT = 'The forecast tests are failing. Find the cause, fix it in src/forecast.js, and run the tests.';
+const tool = (verb, rest) => `  <span class="s2">${verb.padEnd(6)}</span> <span class="m">${rest}</span>`;
+// [appear time (seconds after the terminal scene starts), html, centered]
+const LINES = [
+  [0, '<span class="m">v0.1.8 · made by Connor Love</span>', 1],
+  [0, ''],
+  [0, '<span class="s">Describe a task to begin</span>', 1],
+  [0, '<span class="m">/help for commands</span>', 1],
+  [0, ''],
+  [2.5, `<span class="hi">┃</span> <span class="b">${PROMPT}</span>`],
+  [2.5, ''],
+  [2.95, '  I’ll inspect the forecast code and tests, fix the cause in src/forecast.js, then run the'],
+  [3.02, '  relevant tests.'],
+  [3.02, ''],
+  [3.45, '<span class="m">● Read 2 files · listed 2 paths · ran 2 commands · 1 failed</span>'],
+  [3.6, tool('Listed', '{package.json,src/**,test/**,tests/**,*lock*,AGENTS.md}')],
+  [3.8, tool('Read', 'src/forecast.js')],
+  [4.0, tool('Ran', 'git status --short &amp;&amp; git diff -- src/forecast.js &amp;&amp; pwd')],
+  [4.2, tool('Listed', '**/*')],
+  [4.4, tool('Read', 'test/forecast.test.js')],
+  [4.65, tool('Exited', '1 npm test')],
+  [4.65, ''],
+  [5.05, '  All three tests fail because highs and lows start at zero and dates are grouped in UTC instead'],
+  [5.12, '  of the requested time zone. I’ll initialize temperatures from the first reading and use local'],
+  [5.19, '  dates for grouping.'],
+  [5.19, ''],
+  [5.65, '<span class="m">●</span> <span class="s2">Edited</span> <span class="m">src/forecast.js </span><span class="g">+8</span><span class="m"> / </span><span class="r">-2</span>'],
+  [5.65, ''],
+  [6.05, '<span class="m">●</span> <span class="s2">Ran</span> <span class="m">npm test &amp;&amp; node --input-type=module &lt;&lt;\'NODE\' import { test } from \'node:test\'; import ass…</span>'],
+  [6.05, ''],
+  [6.55, '  Fixed src/forecast.js: highs/lows now start from actual readings, and daily grouping respects'],
+  [6.62, '  the requested time zone.'],
+  [6.62, ''],
+  [6.95, '  Verification: npm test passed all 3 tests; node --input-type=module boundary probes passed;'],
+  [7.02, '  git diff --check passed. All exited 0.'],
+  [7.09, '  No blockers.'],
+  [7.09, ''],
+];
+const RUN_FROM = 2.7, RUN_TO = 7.35, ROW = 27, VIEW = 540;
+const log = $('log');
+const lineEls = LINES.map(([, html, centered]) => { const d = document.createElement('div'); d.className = 'line' + (centered ? ' c' : ''); d.innerHTML = html || ' '; log.appendChild(d); return d; });
+const runEl = document.createElement('div'); runEl.className = 'line'; log.appendChild(runEl);
+
+function terminal(tt) {
+  let height = 0;
+  LINES.forEach(([at], i) => {
+    const p = prog(tt, at + .1, .16);
+    lineEls[i].style.display = tt >= at + .1 ? 'block' : 'none';
+    lineEls[i].style.opacity = p.toFixed(3);
+    height += ROW * out(prog(tt, at, .3));
+  });
+  if (tt >= RUN_FROM) {
+    const done = tt >= RUN_TO;
+    const secs = Math.round(clamp((tt - 2.5) / (RUN_TO - 2.5)) * 35);
+    const up = Math.round(clamp((tt - 2.5) / (RUN_TO - 2.5)) * 24), down = Math.round(Math.pow(clamp((tt - 2.5) / (RUN_TO - 2.5)), 1.4) * 938);
+    runEl.style.display = 'block';
+    runEl.innerHTML = done ? `<span class="m">  35s (↑24 ↓938)</span>` : `<span class="s">•</span> <span class="s">Running (${secs}s)</span> <span class="m">(↑${up} ↓${down})</span>`;
+    height += ROW;
+  } else runEl.style.display = 'none';
+  log.style.transform = `translateY(${(-Math.max(0, height - (VIEW - ROW))).toFixed(2)}px)`;
+
+  const typed = PROMPT.slice(0, Math.round(inOut(prog(tt, .9, 1.35)) * PROMPT.length));
+  const blink = Math.floor(tt * 1.6) % 2 === 0 || (tt > .9 && tt < 2.5);
+  const cursor = `<span class="cursor" style="opacity:${blink ? 1 : 0}"></span>`;
+  $('composer').innerHTML = tt >= 2.5 || !typed
+    ? `<span class="hi">›</span> ${tt < 2.5 || tt > RUN_TO ? cursor : ''}<span class="m">Ask anything, or type / for commands</span>`
+    : `<span class="hi">›</span> <span class="hi">${typed}</span>${cursor}`;
+}
+
+// ---------- Desktop ----------
+// Message blocks in the capture: [top, bottom, reveal time]. White covers wipe away to stream them in.
+const CHAT = [[124, 266, .7], [296, 400, 1.25], [424, 482, 1.75], [506, 658, 2.05], [682, 740, 2.6], [762, 872, 2.9], [884, 936, 3.35], [950, 1128, 3.5], [1140, 1442, 3.95]];
+const PANEL_AT = 4.5;
+const cover = (parent, top, bottom) => { const d = document.createElement('div'); d.className = 'cover'; d.style.top = top + 'px'; d.style.height = (bottom - top) + 'px'; parent.insertBefore(d, parent.firstChild); return d; };
+const wipe = (el, p) => {
+  if (p >= 1) { el.style.display = 'none'; return; }
+  el.style.display = 'block';
+  const edge = p * 130 - 30;
+  el.style.webkitMaskImage = el.style.maskImage = p <= 0 ? 'none' : `linear-gradient(to bottom, transparent ${edge.toFixed(2)}%, #000 ${(edge + 30).toFixed(2)}%)`;
+};
+const chatCovers = CHAT.map(([a, b]) => cover($('deskSrc'), a, b));
+function desktop(td) {
+  CHAT.forEach(([a, b, at], i) => wipe(chatCovers[i], inOut(prog(td, at, .3 + (b - a) / 520))));
+  const p = out(prog(td, PANEL_AT, .9));
+  $('panel').style.opacity = clamp(p * 1.6).toFixed(3);
+  $('panel').style.transform = `translateX(${((1 - p) * 70).toFixed(2)}px)`;
+}
+
+// ---------- Phones ----------
+const PHONE = [[452, 760, .55], [812, 1040, .9], [1066, 1144, 1.15], [1174, 1252, 1.25], [1282, 1360, 1.35], [1390, 1468, 1.45], [1498, 1576, 1.55], [1606, 1684, 1.65], [1700, 2006, 1.8], [2024, 2104, 2.05], [2132, 2212, 2.15], [2230, 2366, 2.25]];
+const phoneCovers = PHONE.map(([a, b]) => cover($('phoneASrc'), a, b));
+function phones(tp) {
+  PHONE.forEach(([a, b, at], i) => wipe(phoneCovers[i], inOut(prog(tp, at, .28 + (b - a) / 700))));
+  const TAP = 3.35;
+  const press = prog(tp, TAP, .22), release = prog(tp, TAP + .22, .3);
+  $('tap').style.opacity = (press * (1 - release)).toFixed(3);
+  $('tap').style.transform = `scale(${(1.25 - .25 * out(press) + .2 * release).toFixed(3)})`;
+  const s = out(prog(tp, TAP + .3, .85));
+  $('dim').style.opacity = (s * .2).toFixed(3);
+  $('sheet').style.transform = `translateY(${((1 - s) * 2420).toFixed(1)}px)`;
+}
+
+// ---------- Device paths ----------
+const termKeys = [
+  [S1 + .2, 800, 716, .94, 0], [S1 + 1.2, 800, 652, 1, 1, out], [S2 - .55, 800, 648, 1.022, 1, lin], [S2 - .05, 800, 636, 1.05, 0, inn],
+  [S4 + .15, 420, 648, .59, 0], [S4 + 1.25, 420, 600, .62, 1, out], [T, 420, 600, .62, 1],
+];
+const deskKeys = [
+  [S2 + .2, 800, 720, .94, 0], [S2 + 1.2, 800, 656, 1, 1, out], [S2 + 5.3, 800, 653, 1.012, 1, lin], [S2 + 6.6, 622, 442, 1.658, 1, inOut], [S3 - .5, 620, 438, 1.672, 1, lin], [S3 - .02, 616, 430, 1.71, 0, inn],
+  [S4 + .02, 880, 710, .77, 0], [S4 + 1.1, 880, 662, .8, 1, out], [T, 880, 662, .8, 1],
+];
+const phoneAKeys = [
+  [S3 + .2, 800, 722, .94, 0], [S3 + 1.2, 800, 656, 1, 1, out], [S3 + 2.5, 800, 656, 1, 1], [S3 + 3.5, 596, 656, 1, 1, inOut], [S4 - .55, 596, 654, 1.008, 1, lin], [S4 - .05, 596, 644, 1.03, 0, inn],
+];
+const phoneBKeys = [
+  [S3 + 2.6, 1010, 722, .94, 0], [S3 + 3.5, 1004, 656, 1, 1, out], [S4 - .55, 1004, 654, 1.008, 1, lin], [S4 - .05, 1004, 644, 1.03, 0, inn],
+  [S4 + .3, 1370, 770, .75, 0], [S4 + 1.4, 1370, 722, .78, 1, out], [T, 1370, 722, .78, 1],
+];
+
+$('h4').querySelector('.lockup').innerHTML = '<svg><use href="#mark"/></svg>Handwork';
+
+window.seek = (t) => {
+  // Intro lockup
+  const iOut = inn(prog(t, S1 - .25, .5));
+  const bars = [out(prog(t, .25, .8)), out(prog(t, .37, .8))];
+  $('barL').style.transform = `scaleY(${bars[0]})`; $('barR').style.transform = `scaleY(${bars[1]})`;
+  $('barL').style.transformOrigin = $('barR').style.transformOrigin = '50% 260px';
+  const sw = inOut(prog(t, .7, .7));
+  $('swoosh').style.clipPath = `inset(0 ${((1 - sw) * 100).toFixed(2)}% 0 0)`;
+  const nm = out(prog(t, .95, .8));
+  $('introName').style.opacity = nm.toFixed(3);
+  $('introName').style.transform = `translateX(${((1 - nm) * -18).toFixed(2)}px)`;
+  $('introName').style.filter = nm > .995 ? 'none' : `blur(${((1 - nm) * 8).toFixed(2)}px)`;
+  $('intro').style.opacity = (1 - iOut).toFixed(3);
+  $('intro').style.transform = `scale(${(1 + iOut * .04).toFixed(4)})`;
+  $('intro').style.visibility = t > S1 + .3 ? 'hidden' : 'visible';
+
+  head($('h1'), t, S1 + .15, S2 - .15);
+  head($('h2'), t, S2 + .15, S2 + 5.6);
+  head($('h3'), t, S3 + .15, S4 - .15);
+  head($('h4'), t, S4 + .2, T + 1);
+  $('fade').style.opacity = inOut(prog(t, T - .6, .55)).toFixed(4);
+
+  terminal(t - (S1 + .2));
+  desktop(t - (S2 + .2));
+  phones(t - (S3 + .2));
+
+  place($('term'), 1280, 770, track(termKeys, t));
+  place($('desk'), 1180, 793, track(deskKeys, t));
+  place($('phoneA'), 364, 763, track(phoneAKeys, t));
+  place($('phoneB'), 364, 763, track(phoneBKeys, t));
+  $('term').style.zIndex = 1; $('desk').style.zIndex = 2; $('phoneA').style.zIndex = 3; $('phoneB').style.zIndex = 4;
+};
+
+// Preview: open this file directly to watch it; ?t=12.5 freezes one moment.
+const fixed = new URLSearchParams(location.search).get('t');
+if (fixed !== null) window.seek(Number(fixed));
+else if (!navigator.webdriver) { const t0 = performance.now(); const tick = () => { window.seek(((performance.now() - t0) / 1000) % T); requestAnimationFrame(tick); }; tick(); }
+else window.seek(0);
+</script>
+</body>
+</html>

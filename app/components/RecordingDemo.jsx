@@ -28,7 +28,7 @@ export default function RecordingDemo() {
       controls
       preload="metadata"
       poster="/media/handwork-hero-poster.jpg"
-      aria-label="Handwork terminal and desktop demo: editing code and running tests"
+      aria-label="Handwork terminal, desktop, and phone demo: fixing failing tests and reviewing the diff"
     >
       <source src="/media/handwork-hero.mp4" type="video/mp4" />
       <a href="/media/handwork-hero.mp4">Watch the Handwork demo</a>

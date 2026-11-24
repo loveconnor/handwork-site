@@ -64,6 +64,7 @@ The benchmark Task picker uses Honest UI Select (`app/components/ui/select.jsx`)
 - `content/actual-run.json`: recording setup and result
 - `content/demo-workspace/`: the fixture as it existed before the run
 - `scripts/generate-media.py`: renders the terminal recording with Python 3, Pyte, and Pillow
+- `scripts/hero-film/`: source for the homepage hero video. `film.html` draws every frame from a time value, using real CLI output and captures of the desktop and phone apps in `assets/`; `node scripts/hero-film/render.mjs` writes `public/media/handwork-hero.mp4` and its poster (needs ffmpeg and Playwright's Chromium, or `CHROME=/path/to/chrome`). Open `film.html` in a browser to preview, or add `?t=12.5` to freeze one moment
 
 ## Desktop downloads
 

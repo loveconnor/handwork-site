@@ -78,11 +78,11 @@ export default function Home() {
             <Reveal delay={0.2} className="lp-window">
               <RecordingDemo />
             </Reveal>
-            <h2 id="action-heading" className="sr-only">Handwork terminal and desktop demo</h2>
+            <h2 id="action-heading" className="sr-only">Handwork terminal, desktop, and phone demo</h2>
             <div className="run-result">
-              <div><span>2</span><p>apps in action</p></div><div><span>4</span><p>CLI tests passed</p></div><div><span>5</span><p>desktop tests passed</p></div><div><span>0</span><p>test failures</p></div>
+              <div><span>3</span><p>apps in action</p></div><div><span>1</span><p>failing test suite</p></div><div><span>3</span><p>tests passed after the fix</p></div><div><span>0</span><p>test failures</p></div>
             </div>
-            <details className="transcript"><summary><ChevronDown size={18} strokeWidth={1.75} aria-hidden="true" focusable="false" /><span>About this recording</span></summary><p>Real Handwork CLI output and desktop app capture, sped up for clarity. In the terminal, Handwork fixes <code>slug.js</code> and passes four tests. In a separate desktop demo project, it creates a slugify function and passes five tests. The silent video loops every 24 seconds.</p></details>
+            <details className="transcript"><summary><ChevronDown size={18} strokeWidth={1.75} aria-hidden="true" focusable="false" /><span>About this recording</span></summary><p>An animation built from real Handwork sessions: CLI 0.1.8 output and captures of the desktop and phone apps, sped up for clarity. In each one, Handwork is asked to fix the failing tests in a demo project, edits <code>src/forecast.js</code>, and reruns the suite until all three tests pass. The terminal run is a separate session from the desktop one, so their line counts differ. The silent video loops every 28 seconds.</p></details>
           </div>
         </section>
 
