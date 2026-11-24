@@ -9,14 +9,14 @@ const sections = [
     title: "What it does",
     body: [
       "Handwork gives an AI model the tools to work on a real project: search the code, edit files, and run commands. Ask it to fix a bug, explain how something works, or make a change and run the tests.",
-      "Saved conversations, project instructions, skills, and MCP tools let you pick up work across sessions.",
+      "Saved conversations, project instructions, skills, and MCP tools carry your context from one session to the next.",
     ],
   },
   {
     id: "motivation-heading",
     title: "Why Zig",
     body: [
-      "The agent runtime and terminal interface are written in Zig. The goal is a small memory footprint and a terminal that stays responsive during long sessions.",
+      "The agent runtime and terminal interface are written in Zig. The goal is a small memory footprint and a terminal that stays responsive during long sessions. On the async search benchmark, the agent peaked at 24.4 MiB.",
       "A JavaScript SDK lets other apps use the same agent with their own interface and tools.",
     ],
   },
@@ -45,7 +45,7 @@ export default function About() {
         <header className="about-hero">
           <p className="page-kicker">About</p>
           <h1>An AI coding agent that works with the model you choose.</h1>
-          <p className="about-lead">Handwork connects AI models to your project, in your terminal or in a desktop app. It is built by Connor Love.</p>
+          <p className="about-lead">Handwork connects the AI model you choose to your project, in the terminal or a desktop app. It is built by Connor Love.</p>
         </header>
         <div className="about-columns">
           {sections.map((section, index) => (

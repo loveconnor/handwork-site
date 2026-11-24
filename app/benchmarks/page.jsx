@@ -4,6 +4,7 @@ import { ArrowUpRight } from "honestui/icons";
 import { OpenAI, ClaudeAI } from "honestui/logos";
 import SiteShell from "../components/SiteShell";
 import { pageMetadata } from "../site-config.mjs";
+import BenchmarkDetails, { BenchmarkStats, BenchmarkNav } from "./BenchmarkDetails";
 
 export const metadata = pageMetadata("benchmarks");
 
@@ -12,7 +13,9 @@ export default function Benchmarks() {
   return (
     <SiteShell active="benchmarks">
         <main id="main" className="wrap benchmark-section benchmark-page" aria-labelledby="benchmark-heading">
-          <div className="section-heading benchmark-heading"><div><p className="page-kicker">Benchmarks</p><h1 id="benchmark-heading">Coding task results</h1><p>Four coding tasks, five attempts per task. Handwork was rerun on October 19, 2026. Other agents use earlier results.</p></div></div>
+          <div className="section-heading benchmark-heading"><div><p className="page-kicker">Benchmarks</p><h1 id="benchmark-heading">Four coding tasks. Every attempt kept.</h1><p>Four coding tasks, five attempts per agent on each. Handwork was rerun on October 19, 2026; the other agents' results come from earlier runs.</p></div><BenchmarkStats /></div>
+          <BenchmarkNav />
+          <div className="bm-head" id="results"><p className="section-number">01</p><h2>Head to head</h2><p className="bm-lede">Pick a task to compare all four agents. Lower is better for every column except complete fixes.</p></div>
           <div className="bench-card">
           <div className="benchmark-toolbar">
             <BenchmarkTaskSelect />
@@ -27,9 +30,9 @@ export default function Benchmarks() {
                   <TableCell className="metric-cell" data-label="Complete fixes" data-metric="fixes"><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "1"}} aria-hidden="true"></span><span className="metric-value">5 / 5</span></span></TableCell>
                   <TableCell className="metric-cell" data-label="Median time" data-metric="time"><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "0.525049"}} aria-hidden="true"></span><span className="metric-value">29.0 s</span></span></TableCell>
                   <TableCell className="metric-cell" data-label="Mean tool calls" data-metric="toolCalls"><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "0.316456"}} aria-hidden="true"></span><span className="metric-value">5.0</span></span></TableCell>
-                  <TableCell className="metric-cell" data-label="Mean input tokens" data-metric="inputTokens"><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "0.371451"}} aria-hidden="true"></span><span className="metric-value">30,741</span></span></TableCell>
+                  <TableCell className="metric-cell" data-label="Mean input tokens" data-metric="inputTokens" data-best><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "0.371451"}} aria-hidden="true"></span><span className="metric-value">30,741</span></span></TableCell>
                   <TableCell className="metric-cell" data-label="Mean output tokens" data-metric="outputTokens"><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "0.483061"}} aria-hidden="true"></span><span className="metric-value">1,012</span></span></TableCell>
-                  <TableCell className="metric-cell" data-label="Peak agent RSS" data-metric="rss"><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "0.030931"}} aria-hidden="true"></span><span className="metric-value">24.4 MiB</span></span></TableCell>
+                  <TableCell className="metric-cell" data-label="Peak agent RSS" data-metric="rss" data-best><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "0.030931"}} aria-hidden="true"></span><span className="metric-value">24.4 MiB</span></span></TableCell>
                 </TableRow>
                 <TableRow>
                   <TableHead scope="row"><span className="agent-label"><img className="agent-logo" src="/media/logos/opencode.svg" alt="" width="18" height="18" /><span>OpenCode</span></span></TableHead>
@@ -46,14 +49,14 @@ export default function Benchmarks() {
                   <TableCell className="metric-cell" data-label="Median time" data-metric="time"><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "0.595474"}} aria-hidden="true"></span><span className="metric-value">32.8 s</span></span></TableCell>
                   <TableCell className="metric-cell" data-label="Mean tool calls" data-metric="toolCalls"><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "0.265823"}} aria-hidden="true"></span><span className="metric-value">4.2</span></span></TableCell>
                   <TableCell className="metric-cell" data-label="Mean input tokens" data-metric="inputTokens"><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "1"}} aria-hidden="true"></span><span className="metric-value">82,758</span></span></TableCell>
-                  <TableCell className="metric-cell" data-label="Mean output tokens" data-metric="outputTokens"><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "0.364252"}} aria-hidden="true"></span><span className="metric-value">763</span></span></TableCell>
+                  <TableCell className="metric-cell" data-label="Mean output tokens" data-metric="outputTokens" data-best><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "0.364252"}} aria-hidden="true"></span><span className="metric-value">763</span></span></TableCell>
                   <TableCell className="metric-cell" data-label="Peak agent RSS" data-metric="rss"><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "0.296199"}} aria-hidden="true"></span><span className="metric-value">234.0 MiB</span></span></TableCell>
                 </TableRow>
                 <TableRow>
                   <TableHead scope="row"><span className="agent-label"><ClaudeAI className="agent-logo" size={18} aria-hidden="true" focusable="false" /><span>Claude Code</span></span></TableHead>
                   <TableCell className="metric-cell" data-label="Complete fixes" data-metric="fixes"><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "1"}} aria-hidden="true"></span><span className="metric-value">5 / 5</span></span></TableCell>
-                  <TableCell className="metric-cell" data-label="Median time" data-metric="time"><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "0.385161"}} aria-hidden="true"></span><span className="metric-value">21.2 s</span></span></TableCell>
-                  <TableCell className="metric-cell" data-label="Mean tool calls" data-metric="toolCalls"><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "0.189873"}} aria-hidden="true"></span><span className="metric-value">3.0</span></span></TableCell>
+                  <TableCell className="metric-cell" data-label="Median time" data-metric="time" data-best><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "0.385161"}} aria-hidden="true"></span><span className="metric-value">21.2 s</span></span></TableCell>
+                  <TableCell className="metric-cell" data-label="Mean tool calls" data-metric="toolCalls" data-best><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "0.189873"}} aria-hidden="true"></span><span className="metric-value">3.0</span></span></TableCell>
                   <TableCell className="metric-cell" data-label="Mean input tokens" data-metric="inputTokens"><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "0.456718"}} aria-hidden="true"></span><span className="metric-value">37,797</span></span></TableCell>
                   <TableCell className="metric-cell" data-label="Mean output tokens" data-metric="outputTokens"><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "1"}} aria-hidden="true"></span><span className="metric-value">2,096</span></span></TableCell>
                   <TableCell className="metric-cell" data-label="Peak agent RSS" data-metric="rss"><span className="metric-content"><span className="metric-bar" style={{"--bar-scale": "0.34837"}} aria-hidden="true"></span><span className="metric-value">275.2 MiB</span></span></TableCell>
@@ -64,9 +67,10 @@ export default function Benchmarks() {
           <p className="benchmark-scale-note">Fix bars show pass rates. Other bars scale to the largest value in each column. Tokens and tool calls are means per attempt. Bar length shows magnitude, not an overall score.</p>
           <div className="benchmark-notes"><p>We kept every result, including failures. OpenCode and Codex ran on September 18-19, and Claude Code on October 4, 2026. The older Handwork results remain in the archived reports. Cache results use a separate complete five-attempt rerun on October 19, 2026.</p><p>Handwork, OpenCode, and Codex used GPT-6 Astra at low effort. Claude Code used Opus 5.5 at medium effort. Different models and run dates limit the comparison. These four tasks do not establish an overall ranking.</p></div>
           <div className="benchmark-links">
-            <a id="benchmark-source" className="text-link" href="/benchmarks/handwork-2026-10-19/">Read the method and results <ArrowUpRight className="external-link-icon" strokeWidth={1.5} aria-hidden="true" focusable="false" /></a>
-            <a id="benchmark-download" className="text-link" href="/benchmarks/handwork-2026-10-19/summary.json">Download the results</a>
+            <a id="benchmark-source" className="text-link" href="/benchmarks/handwork-2026-10-19/">Full report <ArrowUpRight className="external-link-icon" strokeWidth={1.5} aria-hidden="true" focusable="false" /></a>
+            <a id="benchmark-download" className="text-link" href="/benchmarks/handwork-2026-10-19/summary.json">Download JSON</a>
           </div>
+          <BenchmarkDetails />
           <noscript><p>Read the <a href="/benchmarks/handwork-2026-10-19/">dated report for all four tasks</a>, including links to the archived series. Authorization/cache has a <a href="/benchmarks/handwork-auth-cache-2026-10-19/">separate five-attempt rerun</a>.</p></noscript>
         </main>
     </SiteShell>

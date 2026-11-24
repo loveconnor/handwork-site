@@ -80,7 +80,7 @@ app = app.replace("toolCalls: agent.toolCalls.toFixed(1),", "toolCalls: agent.to
   .replace('rss: `${agent.rss.toFixed(1)} MiB`', "rss: agent.rss === null ? '—' : `${agent.rss.toFixed(1)} MiB`");
 let html = read('app/benchmarks/page.jsx');
 html = html.replace(/(<h[12] id="benchmark-heading">[^<]+<\/h[12]><p>)[\s\S]*?(<\/p>)/,
-  (_, open, close) => open + `Four coding tasks, five attempts per task. Handwork was rerun on ${displayDate}. Other agents use earlier results.` + close);
+  (_, open, close) => open + `Four coding tasks, five attempts per agent on each. Handwork was rerun on ${displayDate}; the other agents' results come from earlier runs.` + close);
 html = html.replace(/(<TableBody id="benchmark-rows">)([\s\S]*?)(<\/TableBody>)/, (_, open, body, close) => {
   let index = 0;
   const data = datasets.search;

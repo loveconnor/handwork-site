@@ -65,7 +65,7 @@ export default function Home() {
                 <BlurText as="span" text="The coding agent" className="lp-title-line" delay={70} stepDuration={0.5} blur={14} distance={18} />
                 <BlurText as="span" text="that does the handwork." className="lp-title-line" delay={70} stepDuration={0.5} blur={14} distance={18} />
               </h1>
-              <p className="lp-lede">Tell Handwork what to fix or build. It reads your code, makes the change, and runs your tests, with the AI model you choose.</p>
+              <p className="lp-lede">Tell Handwork what to fix or build. It reads your code, makes the change, and runs your tests, using whichever AI model you choose.</p>
               <div className="lp-hero-actions">
                 <DownloadButton className="max-[620px]:w-full" />
                 <a className="cta cta-glass has-well max-[620px]:w-full" href="#cli"><CtaLabel>Install the CLI</CtaLabel><CtaWell /></a>
@@ -80,14 +80,14 @@ export default function Home() {
             </Reveal>
             <h2 id="action-heading" className="sr-only">Handwork terminal, desktop, and phone demo</h2>
             <div className="run-result">
-              <div><span>3</span><p>apps in action</p></div><div><span>1</span><p>failing test suite</p></div><div><span>3</span><p>tests passed after the fix</p></div><div><span>0</span><p>test failures</p></div>
+              <div><span>3</span><p>apps: terminal, desktop, phone</p></div><div><span>1</span><p>failing test suite to start</p></div><div><span>3</span><p>tests passing after the fix</p></div><div><span>0</span><p>failures left</p></div>
             </div>
             <details className="transcript"><summary><ChevronDown size={18} strokeWidth={1.75} aria-hidden="true" focusable="false" /><span>About this recording</span></summary><p>An animation built from real Handwork sessions: CLI 0.1.8 output and captures of the desktop and phone apps, sped up for clarity. In each one, Handwork is asked to fix the failing tests in a demo project, edits <code>src/forecast.js</code>, and reruns the suite until all three tests pass. The terminal run is a separate session from the desktop one, so their line counts differ. The silent video loops every 28 seconds.</p></details>
           </div>
         </section>
 
         <section className="lp-providers" aria-labelledby="providers-heading">
-          <p id="providers-heading" className="lp-providers-title">Works with the model you already pay for</p>
+          <p id="providers-heading" className="lp-providers-title">Works with the models you already use</p>
           <ul className="lp-providers-list">
             {providers.map((name) => <li key={name}><ProviderMark name={name} size={26} />{name}</li>)}
           </ul>
@@ -103,25 +103,25 @@ export default function Home() {
         <section className="lp-section" id="features" aria-labelledby="features-heading">
           <div className="lp-split-head">
             <Reveal><Label>What you get</Label><h2 id="features-heading">Built to be checked.</h2></Reveal>
-            <Reveal delay={0.1}><p>Handwork edits files and runs programs on your machine. Every part of it is designed so you can see and control what changes.</p></Reveal>
+            <Reveal delay={0.1}><p>Handwork edits files and runs commands on your machine, so it is built to show each step and let you decide what stays.</p></Reveal>
           </div>
           <div className="lp-features">
-            <Feature wide title="Small, reviewable changes" body="Edits stay focused on the task. Every change shows up as a diff you can read, then commit or throw away.">
+            <Feature wide title="Small, reviewable changes" body="Edits stay scoped to the task. Each one appears as a diff you can read, then commit or discard.">
               <ChangesMock />
             </Feature>
-            <Feature delay={0.08} title="Reads before it edits" body="It opens the files that matter and explains the problem before changing anything.">
+            <Feature delay={0.08} title="Reads before it edits" body="It opens the relevant files and explains the problem before it changes anything.">
               <ReadMock />
             </Feature>
-            <Feature title="Runs your tests" body="It runs the commands you ask for and reports what passed and what failed.">
+            <Feature title="Runs your tests" body="It runs the checks you name and reports what passed and what failed.">
               <TestsMock />
             </Feature>
-            <Feature wide delay={0.08} title="You set the permissions" body="Choose whether Handwork asks before each action, accepts edits on its own, lets a reviewer decide, or works without checks.">
+            <Feature wide delay={0.08} title="You set the permissions" body="Choose whether Handwork asks before each action, auto-accepts edits, lets an AI reviewer decide, or runs with full access.">
               <PermissionsMock />
             </Feature>
             <Feature wide title="Your model, your account" body="Sign in with an API key or subscription, or run models locally through Ollama. Your provider handles access and billing.">
               <ModelsMock providers={providers} />
             </Feature>
-            <Feature delay={0.08} title="Picks up where you stopped" body="Conversations are saved, so you can resume a task later with its full context.">
+            <Feature delay={0.08} title="Picks up where you stopped" body="Conversations are saved, so you can come back to a task later with its full context.">
               <SessionsMock />
             </Feature>
           </div>
@@ -136,7 +136,7 @@ export default function Home() {
                 <p>The runtime is written in Zig. On the same async search task, Handwork peaked at 24.4 MiB of memory. The other agents used 234 to 790 MiB.</p>
               </Reveal>
               <div className="lp-proof-stats">
-                <div><p className="lp-stat"><CountUp to={20} suffix=" / 20" duration={1.4} /></p><p>Attempts completed across four tasks, rerun October 19, 2026</p></div>
+                <div><p className="lp-stat"><CountUp to={20} suffix=" / 20" duration={1.4} /></p><p>Complete fixes across four tasks, five attempts each, run October 19, 2026</p></div>
                 <div><p className="lp-stat"><CountUp to={29} decimals={1} suffix=" s" duration={1.4} /></p><p>Median time to fix the async search task</p></div>
               </div>
             </div>
@@ -169,11 +169,11 @@ export default function Home() {
                 <h3>Desktop app</h3>
                 <span>v{desktopVersion}</span>
               </div>
-              <p className="lp-get-copy">Open a folder, chat with Handwork, approve its actions, then review and commit the changes. The agent is built in.</p>
+              <p className="lp-get-copy">Open a folder, describe the task, and review every change before you commit. The agent is built in.</p>
               <DesktopDownloads />
-              <div className="lp-desktop-foot">
+              <p className="desktop-platform-note">Not sure which Windows build? Check Settings &gt; System &gt; About.</p>
+              <div className="lp-get-foot">
                 <a className="lp-link" href={desktopReleaseNotes}>Release notes <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" focusable="false" /></a>
-                <p className="desktop-platform-note">Not sure which Windows build? Check Settings &gt; System &gt; About.</p>
               </div>
             </div>
             <div className="lp-cli" id="cli">
@@ -181,15 +181,17 @@ export default function Home() {
                 <h3>Command line</h3>
                 <span>v{release}</span>
               </div>
-              <p className="lp-get-copy">Install with npm, open a project folder, and run <code>handwork</code>. Connect a model with <code>/provider</code>.</p>
-              <ProseCodeBlock compact label="Install command" code="npm install -g handwork" className="install-code-block lp-install text-left" labels={installLabels} />
+              <p className="lp-get-copy">The same agent in your terminal, in any project folder.</p>
+              <ProseCodeBlock compact language="shell" label="Install command" code="npm install -g handwork" className="install-code-block lp-install text-left" labels={installLabels} />
               <p className="lp-cli-note">macOS on Apple Silicon. Windows x64 and ARM64 are experimental.</p>
               <ol className="lp-steps">
-                <li><span>01</span><p>Install the CLI with the command above.</p></li>
-                <li><span>02</span><p>Open a project folder and run <code>handwork</code>.</p></li>
-                <li><span>03</span><p>Connect a model with <code>/provider</code>, then describe the change.</p></li>
+                <li><span>01</span><p>Open a project folder and run <code>handwork</code>.</p></li>
+                <li><span>02</span><p>Connect a model with <code>/provider</code>.</p></li>
+                <li><span>03</span><p>Describe the change you want.</p></li>
               </ol>
-              <a className="lp-link" href="/docs/">Read the setup guide <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" focusable="false" /></a>
+              <div className="lp-get-foot">
+                <a className="lp-link" href="/docs/">Read the setup guide <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" focusable="false" /></a>
+              </div>
             </div>
           </div>
         </section>

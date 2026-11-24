@@ -1,4 +1,5 @@
 import './buttons.css';
+import './code-block.css';
 import Script from 'next/script';
 import { analyticsEnabled } from './site-config.mjs';
 

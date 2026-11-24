@@ -247,10 +247,22 @@ function updateBenchmark(value) {
       cell.querySelector('.metric-bar').style.setProperty('--bar-scale', String(scale));
     });
   });
+  // Blue marks the best value in each column: the highest fix rate, otherwise the lowest.
+  // When every agent ties, nothing is marked.
+  benchmarkMetricKeys.forEach(key => {
+    const scores = data.values.map(agent => key === 'fixes' ? agent.fixes / (agent.attempts ?? data.attempts) : agent[key]);
+    const known = scores.filter(score => score !== null && score !== undefined);
+    const best = key === 'fixes' ? Math.max(...known) : Math.min(...known);
+    const tie = known.every(score => score === best);
+    scores.forEach((score, index) => {
+      rows[index].querySelector(`[data-metric="${key}"]`).toggleAttribute('data-best', !tie && score === best);
+    });
+  });
   const source = data.source ?? 'fair-comparison';
   document.querySelector('#benchmark-source').href = `/benchmarks/${source}/`;
   document.querySelector('#benchmark-download').href = `/benchmarks/${source}/summary.json`;
 }
+if (document.querySelector('#benchmark-rows') && Object.hasOwn(datasets, 'search')) updateBenchmark('search');
 document.addEventListener('handwork:benchmark-task', event => {
   if (Object.hasOwn(datasets, event.detail)) updateBenchmark(event.detail);
 });

@@ -1,0 +1,39 @@
+/* Code blocks. Unlayered on purpose so Honest UI prose and Tailwind layers never restyle them. */
+.code-block {
+  --cb-bg: #0d0e12;
+  --cb-fg: #e6e8ee;
+  --cb-muted: rgb(230 232 238 / .42);
+  --cb-line: rgb(255 255 255 / .07);
+  position: relative; width: 100%; min-width: 0; margin: 20px 0; overflow: hidden;
+  border-radius: 14px; background: var(--cb-bg); color: var(--cb-fg);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06), 0 1px 2px rgb(11 11 13 / .1), 0 16px 32px -20px rgb(11 11 13 / .35);
+}
+.code-block-head { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 6px 0 16px; border-bottom: 1px solid var(--cb-line); }
+.code-block-label { min-width: 0; overflow: hidden; color: rgb(230 232 238 / .72); font: 500 12.5px/1 var(--sans); letter-spacing: -.005em; text-overflow: ellipsis; white-space: nowrap; }
+.code-block-lang { margin-left: auto; color: var(--cb-muted); font: 11px/1 var(--mono); letter-spacing: .02em; }
+.code-block-copy { display: grid; flex-shrink: 0; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: rgb(230 232 238 / .5); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+.code-block-copy:hover { background: rgb(255 255 255 / .07); color: #ffffff; }
+.code-block-copy:focus-visible { outline: 2px solid #8fb4ff; outline-offset: -2px; }
+.code-block-copy[data-state="copied"] { color: #8be0a8; }
+.code-block-body { position: relative; }
+.code-block pre { display: flex; gap: 14px; margin: 0; padding: 16px 20px 18px; overflow-x: auto; border: 0; border-radius: 0; background: transparent; color: var(--cb-fg); font: 400 13px/1.75 var(--mono); letter-spacing: 0; tab-size: 2; outline: none; }
+.code-block pre:focus-visible { box-shadow: inset 0 0 0 2px #8fb4ff; }
+.code-block pre code { display: block; flex: 1; min-width: max-content; padding: 0; background: none; color: inherit; font: inherit; white-space: pre; }
+.code-block-gutter { flex-shrink: 0; color: rgb(230 232 238 / .26); white-space: pre; user-select: none; }
+.code-block-error { margin: 0; padding: 0 20px 12px; color: #ff9b9b; font-size: 12px; }
+
+.code-block.is-compact .code-block-body { display: flex; align-items: center; height: 56px; padding-right: 10px; }
+.code-block.is-compact pre { flex: 1; align-items: center; padding: 0 0 0 20px; font-size: 13.5px; }
+
+.tk-comment { color: rgb(230 232 238 / .38); }
+.tk-command { color: #8fb4ff; }
+.tk-flag { color: #c6a8ff; }
+.tk-string { color: #9fdcb4; }
+.tk-path { color: #f1cf98; }
+.tk-variable { color: #f1cf98; }
+.tk-key { color: #8fb4ff; }
+.tk-literal { color: #f1cf98; }
+.tk-punct { color: rgb(230 232 238 / .45); }
+
+/* On the dark download panel the block sinks into the surface instead of floating. */
+.lp-cli .code-block { --cb-bg: rgb(0 0 0 / .28); margin: 32px 0 0; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .09); }

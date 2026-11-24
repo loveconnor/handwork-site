@@ -14,7 +14,7 @@ export default function NotFound() {
         <p className="page-kicker">404</p>
         <h1>That page does not exist.</h1>
         <p>The address may be wrong, or the page may have moved.</p>
-        <div className="error-actions"><a className="cta cta-dark has-well" href="/"><CtaLabel>Return home</CtaLabel><CtaWell /></a><a className="cta cta-outline" href="/docs/"><CtaLabel>Open the documentation</CtaLabel></a></div>
+        <div className="error-actions"><a className="cta cta-dark has-well" href="/"><CtaLabel>Return home</CtaLabel><CtaWell /></a><a className="cta cta-outline" href="/docs/"><CtaLabel>Read the docs</CtaLabel></a></div>
       </main>
 
     </SiteShell>

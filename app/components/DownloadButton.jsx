@@ -34,6 +34,6 @@ export function DownloadNote({ className = "" }) {
     ? `${build.os} ${build.arch} · Desktop app v${desktopVersion}`
     : platform === "mac-intel" ? "The desktop app needs a Mac with Apple Silicon."
     : platform === "unknown" ? `Desktop app v${desktopVersion}`
-    : "The desktop app is for macOS and Windows computers.";
+    : "The desktop app runs on macOS and Windows.";
   return <p className={className} aria-live="polite">{note}{build && <> · <a href="#download">Other platforms</a></>}</p>;
 }
