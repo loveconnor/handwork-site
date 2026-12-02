@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from 'react';
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from './ui/select';
+import { useRef, useState } from 'react';
 
 const tasks = [
   { value: 'search', label: 'Async search' },
@@ -10,8 +9,11 @@ const tasks = [
   { value: 'bullmq', label: 'BullMQ worker recovery' },
 ];
 
+// The task names set large; the chosen one is sewn solid. Picking one tells
+// public/app.js to refill the comparison table below.
 export default function BenchmarkTaskSelect() {
   const [task, setTask] = useState('search');
+  const refs = useRef([]);
 
   function selectTask(value) {
     if (!tasks.some(item => item.value === value)) return;
@@ -19,20 +21,33 @@ export default function BenchmarkTaskSelect() {
     document.dispatchEvent(new CustomEvent('handwork:benchmark-task', { detail: value }));
   }
 
+  function onKeyDown(event, index) {
+    const last = tasks.length - 1;
+    const next = { ArrowRight: index + 1, ArrowDown: index + 1, ArrowLeft: index - 1, ArrowUp: index - 1, Home: 0, End: last }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    const target = (next + tasks.length) % tasks.length;
+    selectTask(tasks[target].value);
+    refs.current[target]?.focus();
+  }
+
   return (
     <div className="benchmark-task">
-      <label id="task-select-label" htmlFor="task-select">Task</label>
-      <div className="benchmark-task-picker">
-        <Select value={task} onValueChange={selectTask} items={tasks}>
-          <SelectTrigger id="task-select" className="w-full min-h-11" aria-labelledby="task-select-label task-select-value">
-            <SelectValue id="task-select-value" />
-          </SelectTrigger>
-          <SelectContent id="task-options" aria-labelledby="task-select-label">
-            {tasks.map(item => (
-              <SelectItem key={item.value} value={item.value} className="min-h-11">{item.label}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+      <p id="task-select-label" className="benchmark-task-label">Task</p>
+      <div className="bm-tasktabs" role="tablist" aria-labelledby="task-select-label" id="task-select">
+        {tasks.map((item, index) => (
+          <button
+            key={item.value}
+            ref={node => { refs.current[index] = node; }}
+            type="button"
+            role="tab"
+            aria-selected={task === item.value}
+            aria-controls="benchmark-table-region"
+            tabIndex={task === item.value ? 0 : -1}
+            onClick={() => selectTask(item.value)}
+            onKeyDown={event => onKeyDown(event, index)}
+          >{item.label}</button>
+        ))}
       </div>
     </div>
   );

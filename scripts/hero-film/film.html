@@ -27,7 +27,7 @@
   .head { width: 1600px; top: 70px !important; text-align: center; }
   .head .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 14px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
   .head .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
-  .head .title { margin-top: 14px; font-size: 68px; font-weight: 600; line-height: 1.04; letter-spacing: -.048em; }
+  .head .title { margin-top: 14px; font-size: 72px; font-weight: 600; line-height: 1.02; letter-spacing: -.052em; }
   .head .sub { margin-top: 14px; font-size: 23px; line-height: 1.3; letter-spacing: -.012em; color: var(--muted); }
   .head .lockup { display: inline-flex; align-items: center; gap: 11px; font-size: 25px; font-weight: 600; letter-spacing: -.035em; }
   .head .lockup svg { width: 30px; height: 30px; }
@@ -61,9 +61,9 @@
   #desk { width: 1180px; height: 793px; }
   #desk .win { position: relative; width: 100%; height: 100%; }
   #desk .src { position: absolute; left: 0; top: 0; width: 2560px; height: 1720px; transform: scale(.4609375); transform-origin: 0 0; background: url(assets/desktop.png) 0 0 / 2560px 1720px no-repeat; }
-  #desk .cover { position: absolute; left: 512px; width: 1228px; background: #ffffff; }
-  #desk .gutter { position: absolute; left: 1762px; top: 84px; width: 786px; height: 1626px; background: linear-gradient(#e8dfd9, #ebe3da); }
-  #desk .panel { position: absolute; left: 1766px; top: 88px; width: 778px; height: 1616px; border-radius: 15px; background: url(assets/desktop.png) -1766px -88px / 2560px 1720px no-repeat; }
+  #desk .cover { position: absolute; left: 520px; width: 1240px; background: #ffffff; }
+  #desk .gutter { position: absolute; left: 1762px; top: 110px; width: 792px; height: 1600px; background: linear-gradient(#fff, #fff) 0 190px / 100% 100% no-repeat, url(assets/desktop.png) -1000px -110px / 2560px 1720px no-repeat; }
+  #desk .panel { position: absolute; left: 1771px; top: 119px; width: 773px; height: 1585px; border-radius: 28px; background: url(assets/desktop.png) -1771px -119px / 2560px 1720px no-repeat; box-shadow: 0 0 0 1px rgb(11 11 13 / .06), 0 20px 50px -20px rgb(11 11 13 / .25); }
   #desk .lights { left: 18px; top: 16px; gap: 7.5px; }
   #desk .lights i { width: 11px; height: 11px; }
 
@@ -71,10 +71,10 @@
   .phone { width: 364px; height: 763px; padding: 12px; border-radius: 60px; background: linear-gradient(145deg, #2c2d32, #0e0f12 38%, #1b1c20); box-shadow: 0 0 0 1px rgb(0 0 0 / .55), inset 0 0 0 1.5px rgb(255 255 255 / .16), 0 50px 90px -28px rgb(16 18 28 / .42), 0 22px 40px -20px rgb(16 18 28 / .3); }
   .phone .screen { position: relative; width: 340px; height: 739px; border-radius: 49px; overflow: hidden; background: #f7f7f7; }
   .phone .src { position: absolute; left: 0; top: 0; width: 1206px; height: 2622px; transform: scale(.281924); transform-origin: 0 0; background: url(assets/phone-session.png) 0 0 / 1206px 2622px no-repeat; }
-  .phone .cover { position: absolute; left: 30px; width: 1146px; background: #f7f7f7; }
+  .phone .cover { position: absolute; left: 30px; width: 1146px; background: #ffffff; }
   .phone .island { position: absolute; left: 414px; top: 40px; width: 378px; height: 110px; border-radius: 55px; background: #050506; }
   .phone .dim { position: absolute; inset: 0; background: #000; }
-  .phone .sheet { position: absolute; left: 0; top: 220px; width: 1206px; height: 2402px; border-radius: 96px 96px 0 0; background: url(assets/phone-diff.png) 0 -220px / 1206px 2622px no-repeat; }
+  .phone .sheet { position: absolute; left: 0; top: 200px; width: 1206px; height: 2422px; border-radius: 96px 96px 0 0; background: url(assets/phone-diff.png) 0 -200px / 1206px 2622px no-repeat; }
   .phone .tap { position: absolute; left: 866px; top: 189px; width: 120px; height: 120px; border-radius: 50%; background: rgb(11 11 13 / .2); box-shadow: 0 0 0 3px rgb(255 255 255 / .55); }
 </style>
 </head>
@@ -236,7 +236,7 @@ function terminal(tt) {
 
 // ---------- Desktop ----------
 // Message blocks in the capture: [top, bottom, reveal time]. White covers wipe away to stream them in.
-const CHAT = [[124, 266, .7], [296, 400, 1.25], [424, 482, 1.75], [506, 658, 2.05], [682, 740, 2.6], [762, 872, 2.9], [884, 936, 3.35], [950, 1128, 3.5], [1140, 1442, 3.95]];
+const CHAT = [[344, 510, .7], [538, 646, 1.3], [667, 723, 1.85], [750, 901, 2.2], [927, 983, 2.9], [1002, 1222, 3.35]];
 const PANEL_AT = 4.5;
 const cover = (parent, top, bottom) => { const d = document.createElement('div'); d.className = 'cover'; d.style.top = top + 'px'; d.style.height = (bottom - top) + 'px'; parent.insertBefore(d, parent.firstChild); return d; };
 const wipe = (el, p) => {
@@ -254,7 +254,7 @@ function desktop(td) {
 }
 
 // ---------- Phones ----------
-const PHONE = [[452, 760, .55], [812, 1040, .9], [1066, 1144, 1.15], [1174, 1252, 1.25], [1282, 1360, 1.35], [1390, 1468, 1.45], [1498, 1576, 1.55], [1606, 1684, 1.65], [1700, 2006, 1.8], [2024, 2104, 2.05], [2132, 2212, 2.15], [2230, 2366, 2.25]];
+const PHONE = [[424, 467, .45], [529, 600, .6], [637, 708, .72], [745, 816, .84], [853, 924, .96], [961, 1032, 1.08], [1044, 1355, 1.25], [1387, 1534, 1.6], [1551, 1625, 1.8], [1674, 1884, 1.95], [1947, 2018, 2.15], [2049, 2196, 2.3], [2213, 2287, 2.45]];
 const phoneCovers = PHONE.map(([a, b]) => cover($('phoneASrc'), a, b));
 function phones(tp) {
   PHONE.forEach(([a, b, at], i) => wipe(phoneCovers[i], inOut(prog(tp, at, .28 + (b - a) / 700))));

@@ -46,17 +46,17 @@ try {
         assert.equal(await page.locator('.hero-demo-video').count(), 1, 'Hero shows the combined demo video');
         assert.equal(await page.locator('.hero-demo-video').evaluate(video => video.getBoundingClientRect().width <= innerWidth), true, `Video fits @ ${width}`);
 
-        assert.equal(await page.locator('.lp-ascii canvas').count(), 1, `ASCII shader mounted @ ${width}`);
-        const silkBounds = await page.locator('.lp-ascii').boundingBox();
-        const panelBounds = await page.locator('.lp-hero-panel').boundingBox();
-        assert.equal(Math.round(silkBounds.height), Math.round(panelBounds.height), 'ASCII shader is confined to the hero panel');
-        await expect(page.locator('.lp-title [aria-hidden="true"]').last()).toHaveCSS('opacity', '1', { timeout: 5000 });
+        assert.equal(await page.locator('.lp-band > canvas.cloth[data-ready]').count(), 1, `Hero cloth mounted @ ${width}`);
+        const clothBounds = await page.locator('.lp-band > canvas.cloth').boundingBox();
+        const bandBounds = await page.locator('.lp-band').boundingBox();
+        assert.equal(Math.round(clothBounds.width), Math.round(bandBounds.width), 'Hero cloth spans the hero band');
+        await expect(page.locator('.lp-title .hw-word > span').last()).toHaveCSS('opacity', '1', { timeout: 5000 });
         assert.match(await page.locator('.lp-title').evaluate(title => getComputedStyle(title).fontFamily), /^"?Geist"?,/, 'Display type uses Geist Sans');
         assert.equal(await page.locator('.lp-memory li').count(), 4, 'Memory comparison lists all four agents');
         await expect(page.locator('.lp-download')).not.toHaveAttribute('data-platform', 'unknown');
       }
       if (route === '/benchmarks/') {
-        assert.equal(await page.locator('#task-select[data-slot="select-trigger"]').count(), 1, 'Benchmark picker uses Honest UI Select');
+        assert.equal(await page.locator('#task-select [role="tab"]').count(), 4, 'Benchmark picker offers all four tasks as tabs');
         if (width > 620) {
           const overflowingCells = await page.locator('.benchmark-table th, .benchmark-table td').evaluateAll(cells =>
             cells.filter(cell => cell.scrollWidth > cell.clientWidth + 1).map(cell => cell.textContent.trim()));
@@ -116,11 +116,8 @@ try {
       option === 'Authorization and cache' ? 'handwork-auth-cache-2026-10-19' : 'handwork-2026-10-19'];
   });
   for (const [option, time, calls, input, output, memory, attempts, source] of refreshCases) {
-    await page.locator('#task-select').click();
-    await expect(page.locator('#task-select')).toHaveAttribute('aria-expanded', 'true');
-    await page.getByRole('option', { name: option, exact: true }).click();
-    await expect(page.locator('#task-select')).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.locator('#task-select-value')).toHaveText(option);
+    await page.getByRole('tab', { name: option, exact: true }).click();
+    await expect(page.getByRole('tab', { name: option, exact: true })).toHaveAttribute('aria-selected', 'true');
     const row = await page.locator('.handwork-row').textContent();
     for (const expected of [time, calls, input, output, memory]) assert.ok(row.includes(expected), `${option} includes ${expected}`);
     assert.ok((await page.locator('#benchmark-budget').textContent()).includes(attempts));
@@ -151,19 +148,14 @@ try {
       assert.ok(metricScales[metric].every(scale => scale >= 0 && scale <= 1), `${metric} bars stay within their tracks`);
     }
   }
-  await page.locator('#task-select').focus();
-  await page.keyboard.press('ArrowDown');
-  await expect(page.locator('#task-select')).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.getByRole('option', { name: 'Async search', exact: true })).toBeFocused();
+  await page.getByRole('tab', { name: 'Async search', exact: true }).click();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('tab', { name: 'Pagination', exact: true })).toBeFocused();
   await page.keyboard.press('End');
-  await expect(page.getByRole('option', { name: 'BullMQ worker recovery', exact: true })).toBeFocused();
-  await page.keyboard.press('Enter');
-  await expect(page.locator('#task-select-value')).toHaveText('BullMQ worker recovery');
+  await expect(page.getByRole('tab', { name: 'BullMQ worker recovery', exact: true })).toBeFocused();
+  await expect(page.getByRole('tab', { name: 'BullMQ worker recovery', exact: true })).toHaveAttribute('aria-selected', 'true');
   assert.equal(await page.locator('.metric-bar').first().evaluate(bar => getComputedStyle(bar, '::after').transitionProperty), 'transform', 'Metric bars animate with transform');
   await page.waitForTimeout(240);
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('Escape');
-  await expect(page.locator('#task-select')).toHaveAttribute('aria-expanded', 'false');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(origin + '/');
   assert.equal(await page.locator('.hero-demo-video').evaluate(video => video.paused), true);
@@ -195,9 +187,8 @@ try {
   await mobileVideo.evaluate(video => video.pause());
   await page.goto(origin + '/benchmarks/');
   assert.equal(await page.locator('.benchmark-table').evaluate(table => table.scrollWidth <= table.clientWidth), true, 'Mobile benchmark does not require horizontal scrolling');
-  await page.locator('#task-select').click();
-  await expect(page.getByRole('option')).toHaveCount(4);
-  for (const option of await page.getByRole('option').all()) assert.ok(await option.evaluate(item => item.getBoundingClientRect().height >= 44), 'Benchmark options have 44px mobile targets');
+  await expect(page.getByRole('tab')).toHaveCount(4);
+  for (const tab of await page.getByRole('tab').all()) assert.ok(await tab.evaluate(item => item.getBoundingClientRect().height >= 44), 'Benchmark tabs have 44px mobile targets');
   await page.goto(origin + '/docs/');
   assert.equal(await page.locator('.docs-nav-heading').isHidden(), true, 'Static documentation heading is hidden on mobile');
   assert.equal(await page.locator('#docs-sections').isHidden(), true, 'Mobile documentation menu starts collapsed');

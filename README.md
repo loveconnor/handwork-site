@@ -1,6 +1,6 @@
 # Handwork site
 
-Next.js App Router site for Handwork, with CLI documentation and desktop app downloads. Pages are authored as React components and exported as static files for hosting. Production pages use Vercel Web Analytics for visitor and page-view counts. The site self-hosts the same Geist Mono 1.3.1 variable font used by the Handwork terminal app, with system monospace fallbacks. Every page sets text in Geist Sans (variable, from the `geist` 1.8.2 package), self-hosted beside it under the same license; Geist Mono is kept for code, labels, and the hero's ASCII shader. Homepage motion comes from React Bits components; each one respects reduced-motion preferences, and content that animates in stays visible when JavaScript is off. Its SIL Open Font License is stored beside the font in `public/fonts/`.
+Next.js App Router site for Handwork, with CLI documentation and desktop app downloads. Pages are authored as React components and exported as static files for hosting. Production pages use Vercel Web Analytics for visitor and page-view counts. The site self-hosts the same Geist Mono 1.3.1 variable font used by the Handwork terminal app, with system monospace fallbacks. Every page sets text in Geist Sans (variable, from the `geist` 1.8.2 package), self-hosted beside it under the same license; Geist Mono is kept for code and labels. Headlines are set tight in Geist Sans. The woven blue bands are drawn by `app/components/Cloth.jsx`, and the cross-stitched footer wordmark by `app/components/Sampler.jsx`. Homepage motion comes from React Bits components; each one respects reduced-motion preferences, and content that animates in stays visible when JavaScript is off. Its SIL Open Font License is stored beside the font in `public/fonts/`.
 
 ## Local development
 
@@ -49,7 +49,7 @@ The benchmark Task picker uses Honest UI Select (`app/components/ui/select.jsx`)
 
 - `app/`: React pages for home, benchmarks, docs, about, and the custom not-found page
 - `app/home.css`: homepage styles (Geist Sans display type over the bone and graphite palette)
-- `app/components/reactbits/`: React Bits components used on the homepage (GradientASCII, BlurText, ScrollReveal, CountUp, AnimatedContent)
+- `app/components/reactbits/`: React Bits components used on the homepage (CountUp, AnimatedContent)
 - `app/components/AppMocks.jsx`: small recreations of Handwork desktop app panels for the homepage feature cards; labels and permission modes follow `handwork-desktop`
 - `app/components/ProviderMark.jsx`: provider logos from `@lobehub/icons-static-svg` (MIT, notice in `app/components/LICENSE-lobehub-icons`)
 - `app/components/Cta.jsx`: icon well and OS marks for the shared `.cta` buttons styled in `public/style.css`

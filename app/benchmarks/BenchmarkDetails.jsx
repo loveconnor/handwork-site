@@ -86,11 +86,6 @@ export function BenchmarkStats() {
   );
 }
 
-export function BenchmarkNav() {
-  const links = [["#results", "Results"], ["#tasks", "Tasks"], ["#handwork", "Handwork"], ["#attempts", "Every attempt"], ["#method", "Method"], ["#limits", "Limits"], ["#data", "Data"]];
-  return <nav className="bm-nav" aria-label="Benchmark sections">{links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}</nav>;
-}
-
 function SectionHead({ number, id, title, children }) {
   return (
     <div className="bm-head">

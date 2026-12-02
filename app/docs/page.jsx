@@ -1,7 +1,9 @@
 import { ProseCodeBlock } from "../components/ai/prose-code-block";
 import { Button } from "../components/ui/button";
-import { ChevronDown, ArrowUpRight } from "honestui/icons";
+import { ChevronDown, ArrowUpRight, BookOpenText, MessageCircle, Download } from "honestui/icons";
 import SiteShell from "../components/SiteShell";
+import PageHero from "../components/PageHero";
+import CopyCommand from "../components/home/CopyCommand";
 import { pageMetadata } from "../site-config.mjs";
 
 export const metadata = pageMetadata("docs");
@@ -9,15 +11,15 @@ export const metadata = pageMetadata("docs");
 export default function Docs() {
   return (
     <SiteShell active="docs">
-      <main id="main" className="wrap docs-page">
-        <header className="docs-hero">
-          <p className="page-kicker">Documentation</p>
-          <h1>Set up Handwork.</h1>
-          <p className="page-lead">Install the CLI, connect a model, and run your first task. You need npm and an account with a model provider. Prefer an app? <a href="/#download">Download the desktop app</a>; the agent is built in.</p>
-        </header>
+      <main id="main" className="cr-page docs-page">
+        <PageHero seed={29}>
+          <h1>Set up <em>Handwork</em>.</h1>
+          <p>Install the CLI, connect a model, and run your first task. You need npm and an account with a model provider. Prefer an app? <a href="/#download">Download the desktop app</a>; the agent is built in.</p>
+          <div className="docs-hero-cmd"><CopyCommand command="npm install -g handwork" className="is-sea" /></div>
+        </PageHero>
 
-        <div className="docs-layout">
-          <aside className="docs-sidebar"><p className="docs-nav-heading">On this page</p><Button variant="outline" className="docs-nav-toggle w-full justify-between" id="docs-nav-toggle" type="button" aria-expanded="true" aria-controls="docs-sections"><span>On this page</span><ChevronDown size={16} strokeWidth={1.5} aria-hidden="true" focusable="false" /></Button><nav id="docs-sections" aria-label="Documentation sections"><a href="#quick-start">Quick start</a><a href="#providers">Model providers</a><a href="#first-task">First task</a><a href="#permissions">Permissions and data</a><a href="#commands">Commands</a><a href="#sessions">Saved sessions</a><a href="#images-and-diagrams">Images and diagrams</a><a href="#source">Build from source</a></nav><a className="docs-repo" href="https://github.com/loveconnor/handwork#readme">Open the full reference <ArrowUpRight className="external-link-icon" strokeWidth={1.5} aria-hidden="true" focusable="false" /></a></aside>
+        <div className="wrap cr-body docs-layout">
+          <aside className="docs-sidebar"><p className="docs-nav-heading">On this page</p><Button variant="outline" className="docs-nav-toggle w-full justify-between" id="docs-nav-toggle" type="button" aria-expanded="true" aria-controls="docs-sections"><span>On this page</span><ChevronDown size={16} strokeWidth={1.5} aria-hidden="true" focusable="false" /></Button><nav id="docs-sections" aria-label="Documentation sections"><a href="#quick-start"><span aria-hidden="true">01</span>Quick start</a><a href="#providers"><span aria-hidden="true">02</span>Model providers</a><a href="#first-task"><span aria-hidden="true">03</span>First task</a><a href="#permissions"><span aria-hidden="true">04</span>Permissions and data</a><a href="#commands"><span aria-hidden="true">05</span>Commands</a><a href="#sessions"><span aria-hidden="true">06</span>Saved sessions</a><a href="#images-and-diagrams"><span aria-hidden="true">07</span>Images and diagrams</a><a href="#source"><span aria-hidden="true">08</span>Build from source</a></nav><a className="docs-repo" href="https://github.com/loveconnor/handwork#readme">Open the full reference <ArrowUpRight className="external-link-icon" strokeWidth={1.5} aria-hidden="true" focusable="false" /></a><a className="docs-app" href="/#download"><Download size={18} strokeWidth={1.75} aria-hidden="true" focusable="false" /><strong>Prefer an app?</strong><span>The desktop app has the agent built in.</span></a></aside>
 
           <div className="docs-content">
             <section id="quick-start" className="doc-section honest-prose"><h2><span>01</span>Quick start</h2><ProseCodeBlock language="shell" label="Install and launch" code={"# Install Handwork\nnpm install -g handwork\n\n# Open a project\ncd /path/to/your/project\nhandwork"} labels={{ copy: "Copy install and launch" }} /><p>Connect a provider with <code>/provider</code>, then choose a model with <code>/model</code>.</p><p>Windows support is experimental: x64 is tested in CI, and ARM64 is cross-compiled. <a href="https://github.com/loveconnor/handwork/blob/main/docs/windows-support.md">Read the Windows limitations</a>.</p><div className="note"><strong>Check permissions first.</strong><p>Run <code>/permissions</code>. The default <code>auto</code> mode can approve file changes and commands. Use <code>ask</code> to prompt for sensitive actions that no rule has approved.</p></div></section>
@@ -66,6 +68,23 @@ export default function Docs() {
             </section>
 
             <section id="source" className="doc-section honest-prose"><h2><span>08</span>Build from source</h2><p>The repository uses Zig 0.16.0.</p><ProseCodeBlock language="shell" label="Build from source" code={"git clone https://github.com/loveconnor/handwork.git\ncd handwork\nzig build\n./zig-out/bin/handwork --help"} labels={{ copy: "Copy build commands" }} /><p>For Codex or Copilot adapters, also run <code>npm ci</code>. They need Node.js 20.19+ or 22.12+.</p><a className="text-link" href="https://github.com/loveconnor/handwork#development-and-verification">Read the development reference <ArrowUpRight className="external-link-icon" strokeWidth={1.5} aria-hidden="true" focusable="false" /></a></section>
+            <section className="docs-next" aria-labelledby="docs-next-heading">
+              <h2 id="docs-next-heading"><span>That covers the basics.</span> <span>Go further.</span></h2>
+              <nav aria-label="More help">
+                <a className="cr-tile" href="https://github.com/loveconnor/handwork#readme">
+                  <span className="cr-tile-top"><span className="cr-tile-icon"><BookOpenText size={24} strokeWidth={1.75} aria-hidden="true" focusable="false" /></span><span className="cr-tile-go"><ArrowUpRight size={18} strokeWidth={2} aria-hidden="true" focusable="false" /></span></span>
+                  <span className="cr-tile-title">Full reference</span>
+                  <span className="cr-tile-text">The complete documentation, kept in the repository.</span>
+                  <span className="cr-tile-url">github.com/loveconnor/handwork</span>
+                </a>
+                <a className="cr-tile" href="https://github.com/loveconnor/handwork/issues">
+                  <span className="cr-tile-top"><span className="cr-tile-icon"><MessageCircle size={24} strokeWidth={1.75} aria-hidden="true" focusable="false" /></span><span className="cr-tile-go"><ArrowUpRight size={18} strokeWidth={2} aria-hidden="true" focusable="false" /></span></span>
+                  <span className="cr-tile-title">Ask or report</span>
+                  <span className="cr-tile-text">Stuck on setup or found a bug? Open an issue.</span>
+                  <span className="cr-tile-url">github.com/loveconnor/handwork/issues</span>
+                </a>
+              </nav>
+            </section>
           </div>
         </div>
       </main>

@@ -1,7 +1,14 @@
-import { ArrowUpRight } from "honestui/icons";
+import { ArrowUpRight, CodeXml, MessageCircle, Signature } from "honestui/icons";
+import PageHero from "../components/PageHero";
 import SiteShell from "../components/SiteShell";
 import { pageMetadata, release } from "../site-config.mjs";
 export const metadata = pageMetadata("about");
+
+const links = [
+  { href: "https://github.com/loveconnor/handwork", title: "Source code", text: "Browse the repository and the release notes.", url: "github.com/loveconnor/handwork", Icon: CodeXml },
+  { href: "https://github.com/loveconnor/handwork/issues", title: "Issues and feedback", text: "Report a bug or ask for a feature.", url: "github.com/loveconnor/handwork/issues", Icon: MessageCircle },
+  { href: "https://connorlove.com", title: "Connor Love", text: "The person who builds Handwork.", url: "connorlove.com", Icon: Signature },
+];
 
 const sections = [
   {
@@ -41,34 +48,40 @@ const sections = [
 export default function About() {
   return (
     <SiteShell active="about">
-      <main id="main" className="wrap about-page">
-        <header className="about-hero">
-          <p className="page-kicker">About</p>
-          <h1>An AI coding agent that works with the model you choose.</h1>
-          <p className="about-lead">Handwork connects the AI model you choose to your project, in the terminal or a desktop app. It is built by Connor Love.</p>
-        </header>
-        <div className="about-columns">
+      <main id="main" className="cr-page about-page">
+        <PageHero seed={17}>
+          <h1>An AI coding agent that works with <em>the model you choose</em>.</h1>
+          <p>Handwork connects the AI model you choose to your project, in the terminal or a desktop app. It is built by Connor Love.</p>
+        </PageHero>
+        <div className="cr-body">
           {sections.map((section, index) => (
-            <section className="about-section" aria-labelledby={section.id} key={section.id}>
-              <div>
-                <p className="section-number">{String(index + 1).padStart(2, "0")}</p>
+            <section className="cr-chapter" aria-labelledby={section.id} key={section.id}>
+              <div className="cr-chapter-mark">
+                <span className="cr-numeral" aria-hidden="true">{["I", "II", "III", "IV"][index]}</span>
                 <h2 id={section.id}>{section.title}{section.tag && <span className="row-tag">{section.tag}</span>}</h2>
               </div>
-              <div className="about-copy">
+              <div className="cr-chapter-body">
                 {section.body.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
               </div>
             </section>
           ))}
+          <section className="cr-links" aria-labelledby="resources-heading">
+            <h2 id="resources-heading"><span>Source, feedback,</span> <span>and the person behind it.</span></h2>
+            <nav aria-label="About resources">
+              {links.map(({ href, title, text, url, Icon }) => (
+                <a className="cr-tile" href={href} key={href}>
+                  <span className="cr-tile-top">
+                    <span className="cr-tile-icon"><Icon size={24} strokeWidth={1.75} aria-hidden="true" focusable="false" /></span>
+                    <span className="cr-tile-go"><ArrowUpRight size={18} strokeWidth={2} aria-hidden="true" focusable="false" /></span>
+                  </span>
+                  <span className="cr-tile-title">{title}</span>
+                  <span className="cr-tile-text">{text}</span>
+                  <span className="cr-tile-url">{url}</span>
+                </a>
+              ))}
+            </nav>
+          </section>
         </div>
-        <section className="about-resources" aria-labelledby="resources-heading">
-          <p className="section-number">Links</p>
-          <h2 id="resources-heading">Source, feedback, and the person behind it.</h2>
-          <nav className="about-links" aria-label="About resources">
-            <a href="https://github.com/loveconnor/handwork"><span>Source code</span><ArrowUpRight className="external-link-icon" strokeWidth={1.5} aria-hidden="true" focusable="false" /></a>
-            <a href="https://github.com/loveconnor/handwork/issues"><span>Issues and feedback</span><ArrowUpRight className="external-link-icon" strokeWidth={1.5} aria-hidden="true" focusable="false" /></a>
-            <a href="https://connorlove.com"><span>Connor Love</span><ArrowUpRight className="external-link-icon" strokeWidth={1.5} aria-hidden="true" focusable="false" /></a>
-          </nav>
-        </section>
       </main>
     </SiteShell>
   );

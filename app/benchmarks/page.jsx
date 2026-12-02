@@ -3,8 +3,9 @@ import BenchmarkTaskSelect from "../components/BenchmarkTaskSelect";
 import { ArrowUpRight } from "honestui/icons";
 import { OpenAI, ClaudeAI } from "honestui/logos";
 import SiteShell from "../components/SiteShell";
+import PageHero from "../components/PageHero";
 import { pageMetadata } from "../site-config.mjs";
-import BenchmarkDetails, { BenchmarkStats, BenchmarkNav } from "./BenchmarkDetails";
+import BenchmarkDetails, { BenchmarkStats } from "./BenchmarkDetails";
 
 export const metadata = pageMetadata("benchmarks");
 
@@ -12,16 +13,18 @@ export const metadata = pageMetadata("benchmarks");
 export default function Benchmarks() {
   return (
     <SiteShell active="benchmarks">
-        <main id="main" className="wrap benchmark-section benchmark-page" aria-labelledby="benchmark-heading">
-          <div className="section-heading benchmark-heading"><div><p className="page-kicker">Benchmarks</p><h1 id="benchmark-heading">Four coding tasks. Every attempt kept.</h1><p>Four coding tasks, five attempts per agent on each. Handwork was rerun on October 19, 2026; the other agents' results come from earlier runs.</p></div><BenchmarkStats /></div>
-          <BenchmarkNav />
+        <main id="main" className="cr-page benchmark-page" aria-labelledby="benchmark-heading">
+          <PageHero seed={37}>
+          <div className="benchmark-heading"><div><h1 id="benchmark-heading">Four coding tasks. Every attempt kept.</h1><p>Four coding tasks, five attempts per agent on each. Handwork was rerun on October 19, 2026; the other agents' results come from earlier runs.</p></div><BenchmarkStats /></div>
+          </PageHero>
+          <div className="wrap cr-body benchmark-section">
           <div className="bm-head" id="results"><p className="section-number">01</p><h2>Head to head</h2><p className="bm-lede">Pick a task to compare all four agents. Lower is better for every column except complete fixes.</p></div>
-          <div className="bench-card">
           <div className="benchmark-toolbar">
             <BenchmarkTaskSelect />
             <span id="benchmark-budget">5 attempts per agent, 600 second limit per attempt</span>
           </div>
-            <Table className="benchmark-table" containerProps={{ role: "region", "aria-label": "Coding task benchmark results", tabIndex: 0 }}>
+          <div className="bench-card">
+            <Table className="benchmark-table" containerProps={{ id: "benchmark-table-region", role: "region", "aria-label": "Coding task benchmark results", tabIndex: 0 }}>
               <TableCaption className="sr-only" id="benchmark-caption">Async search</TableCaption>
               <TableHeader><TableRow><TableHead scope="col">Agent</TableHead><TableHead scope="col">Complete fixes</TableHead><TableHead scope="col">Median time</TableHead><TableHead scope="col">Tool calls</TableHead><TableHead scope="col">Input tokens</TableHead><TableHead scope="col">Output tokens</TableHead><TableHead scope="col">Peak agent RSS</TableHead></TableRow></TableHeader>
               <TableBody id="benchmark-rows">
@@ -72,6 +75,7 @@ export default function Benchmarks() {
           </div>
           <BenchmarkDetails />
           <noscript><p>Read the <a href="/benchmarks/handwork-2026-10-19/">dated report for all four tasks</a>, including links to the archived series. Authorization/cache has a <a href="/benchmarks/handwork-auth-cache-2026-10-19/">separate five-attempt rerun</a>.</p></noscript>
+          </div>
         </main>
     </SiteShell>
   );

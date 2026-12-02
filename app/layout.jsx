@@ -1,5 +1,6 @@
 import './buttons.css';
 import './code-block.css';
+import './craft.css';
 import Script from 'next/script';
 import { analyticsEnabled } from './site-config.mjs';
 
@@ -20,7 +21,7 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {/* Entrance animations start hidden; show everything when scripts are off. */}
-        <noscript><style>{'.lp-reveal{visibility:visible!important}.lp-title [aria-hidden]{opacity:1!important;filter:none!important;transform:none!important}'}</style></noscript>
+        <noscript><style>{'.lp-reveal{visibility:visible!important}'}</style></noscript>
       </head>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>

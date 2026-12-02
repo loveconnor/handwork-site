@@ -65,7 +65,8 @@ test('home hero uses React Bits motion with accessible fallbacks', async () => {
   const html = await readFile(path.join(dist, 'index.html'), 'utf8');
   assert.match(html, /<h1 id="hero-title" class="lp-title">/);
   assert.match(html, /The coding agent/);
-  assert.match(html, /class="lp-ascii" aria-hidden="true"/, 'ASCII shader is decorative');
+  assert.match(html, /<canvas class="cloth lp-cloth"[^>]*aria-hidden="true"/, 'Hero cloth is decorative');
+  assert.doesNotMatch(await readFile(path.join(root, 'app', 'craft.css'), 'utf8'), /Geist Serif/, 'headlines use Geist Sans');
   assert.match(html, /<noscript><style>[^<]*\.lp-reveal\{visibility:visible!important\}/, 'reveal content stays visible without JavaScript');
   assert.match(html, /href="\/benchmarks\/"/, 'home links to the full benchmark tables');
   for (const value of ['24.4 MiB', '234.0 MiB', '275.2 MiB', '790.1 MiB', 'Different models and run dates limit the comparison']) assert.ok(html.includes(value), value);

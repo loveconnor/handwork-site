@@ -15,7 +15,7 @@ export function pageMetadata(page) {
   const [pathname, title, description] = pages[page];
   const url = siteUrl && `${siteUrl}${pathname}`;
   const images = siteUrl ? [{
-    url: `${siteUrl}/og.png`, width: 1672, height: 941,
+    url: `${siteUrl}/og.png`, width: 1200, height: 630,
     alt: 'Handwork. A coding agent for the terminal, written in Zig.',
   }] : undefined;
   return {

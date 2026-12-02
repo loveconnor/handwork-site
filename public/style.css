@@ -454,9 +454,6 @@ pre code { padding: 0; background: transparent; white-space: pre; font-size: 13p
 .bm-stat-figure { order: 1; margin: 0; color: var(--text); font-size: 56px; font-weight: 500; line-height: .95; letter-spacing: -.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bm-stat-figure span { margin-left: 8px; color: var(--faint); font-size: 18px; font-weight: 400; letter-spacing: -.01em; }
 .bm-stat-compare { order: 3; margin: 4px 0 0; color: var(--muted); font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
-.bm-nav { display: flex; gap: 6px; margin: 0 0 88px -12px; overflow-x: auto; scrollbar-width: none; }
-.bm-nav a { flex: none; padding: 7px 12px; border-radius: 999px; color: var(--muted); font-size: 13.5px; text-decoration: none; transition: background-color 160ms ease, color 160ms ease; }
-.bm-nav a:hover { background: rgb(11 11 13 / .05); color: var(--text); }
 .bm-head { max-width: 680px; margin-bottom: 28px; }
 .bm-head h2 { margin-top: 10px; color: var(--text); font-size: clamp(28px, 3.2vw, 36px); font-weight: 500; line-height: 1.1; letter-spacing: -.035em; }
 .bm-lede { margin-top: 12px; color: var(--muted); font-size: 16px; line-height: 1.6; text-wrap: pretty; }
@@ -534,8 +531,7 @@ pre code { padding: 0; background: transparent; white-space: pre; font-size: 13p
 @media (max-width: 620px) {
   .bm-stat-figure { font-size: 40px; }
   .bm-stat-figure span { font-size: 15px; }
-  .bm-nav { margin-bottom: 64px; }
-  .bm-section { padding-top: 88px; }
+    .bm-section { padding-top: 88px; }
   .bm-task { padding: 22px; }
   .bm-attempt-row { padding: 18px 16px; }
   .bm-attempt-list { grid-template-columns: minmax(0, 1fr); gap: 0; }
