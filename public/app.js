@@ -81,6 +81,15 @@ const datasets = {
         "inputTokens": 748616.8,
         "outputTokens": 10491.4,
         "rss": 307.515625
+      },
+      {
+        "attempts": 5,
+        "fixes": 5,
+        "time": 195.096,
+        "rss": 52.84375,
+        "inputTokens": 81511.8,
+        "outputTokens": 2143.4,
+        "toolCalls": 8.2
       }
     ]
   },
@@ -125,6 +134,15 @@ const datasets = {
         "inputTokens": 37797.2,
         "outputTokens": 2095.8,
         "rss": 275.234375
+      },
+      {
+        "attempts": 5,
+        "fixes": 5,
+        "time": 19.759,
+        "rss": 51.15625,
+        "inputTokens": 9648.4,
+        "outputTokens": 519.4,
+        "toolCalls": 4
       }
     ],
     "source": "handwork-2026-10-19"
@@ -170,6 +188,15 @@ const datasets = {
         "inputTokens": 32897.8,
         "outputTokens": 1032.4,
         "rss": 275.6875
+      },
+      {
+        "attempts": 5,
+        "fixes": 5,
+        "time": 17.063,
+        "rss": 51.03125,
+        "inputTokens": 5722.4,
+        "outputTokens": 488,
+        "toolCalls": 3
       }
     ],
     "source": "handwork-2026-10-19"
@@ -215,6 +242,15 @@ const datasets = {
         "inputTokens": 53216.6,
         "outputTokens": 5212.6,
         "rss": 282.875
+      },
+      {
+        "attempts": 5,
+        "fixes": 5,
+        "time": 49.85,
+        "rss": 51.359375,
+        "inputTokens": 22978.6,
+        "outputTokens": 1882.4,
+        "toolCalls": 5.4
       }
     ],
     "source": "handwork-auth-cache-2026-10-19"

@@ -5,6 +5,7 @@ import Cloth from "./components/Cloth";
 import DownloadButton, { DownloadNote } from "./components/DownloadButton";
 import DesktopDownloads from "./components/DesktopDownloads";
 import { ChangesMock, ReadMock, TestsMock, PermissionsMock } from "./components/AppMocks";
+import freehandResults from "../public/benchmarks/freehand-2026-12-06/summary.json";
 import CountUp from "./components/reactbits/CountUp";
 import AnimatedContent from "./components/reactbits/AnimatedContent";
 import HeroTitle from "./components/home/HeroTitle";
@@ -27,10 +28,12 @@ const providers = ["OpenAI", "Anthropic", "Gemini", "xAI", "Mistral", "DeepSeek"
 // Async search, peak agent RSS in MiB (summary.json, handwork-2026-10-19 and archived series).
 const memory = [
   { agent: "Handwork", value: 24.4, ours: true },
+  { agent: "Freehand", value: freehandResults.tasks.search.rss },
   { agent: "Codex", value: 234.0 },
   { agent: "Claude Code", value: 275.2 },
   { agent: "OpenCode", value: 790.1 },
-];
+].sort((a, b) => a.value - b.value);
+const peakMemory = Math.max(...memory.map(row => row.value));
 
 const steps = [
   { label: "Read", title: "It reads before it edits.", body: "Handwork searches the project and opens the files involved, then explains the problem before it changes anything.", spec: "@src/forecast.js", Mock: ReadMock },
@@ -180,14 +183,14 @@ export default function Home() {
             <p className="hw-memory-title">Peak agent memory, async search</p>
             <ul>
               {memory.map((row) => (
-                <li key={row.agent} className={row.ours ? "is-ours" : undefined} style={{ "--w": row.value / 790.1 }}>
+                <li key={row.agent} className={row.ours ? "is-ours" : undefined} style={{ "--w": row.value / peakMemory }}>
                   <span className="hw-memory-name">{row.agent}</span>
                   <span className="hw-memory-track"><span className="hw-memory-bar" aria-hidden="true"></span><span className="hw-memory-value">{`${row.value.toFixed(1)} MiB`}</span></span>
                 </li>
               ))}
             </ul>
           </Reveal>
-          <p className="hw-fineprint">OpenCode and Codex ran on September 18-19 and Claude Code on October 4, 2026; Handwork was rerun on October 19, 2026. Handwork, OpenCode, and Codex used GPT-6 Astra at low effort; Claude Code used Opus 5.5 at medium effort. Different models and run dates limit the comparison, and four tasks do not establish an overall ranking.</p>
+          <p className="hw-fineprint">OpenCode and Codex ran on September 18-19, Claude Code on October 4, Handwork on October 19, and Freehand in December 2026. Claude Code used Opus 5.5 at medium effort. The other four agents used GPT-6 Astra at low effort. Freehand ran on an M5 Pro and the October Handwork series ran on an M4 Pro. Different models and run dates limit the comparison, and four tasks do not establish an overall ranking.</p>
           <a className="lp-link" href="/benchmarks/">See every task and metric <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" focusable="false" /></a>
         </section>
 

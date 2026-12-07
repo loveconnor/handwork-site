@@ -80,7 +80,7 @@ app = app.replace("toolCalls: agent.toolCalls.toFixed(1),", "toolCalls: agent.to
   .replace('rss: `${agent.rss.toFixed(1)} MiB`', "rss: agent.rss === null ? '—' : `${agent.rss.toFixed(1)} MiB`");
 let html = read('app/benchmarks/page.jsx');
 html = html.replace(/(<h[12] id="benchmark-heading">[^<]+<\/h[12]><p>)[\s\S]*?(<\/p>)/,
-  (_, open, close) => open + `Four coding tasks, five attempts per agent on each. Handwork was rerun on ${displayDate}; the other agents' results come from earlier runs.` + close);
+  (_, open, close) => open + `Four coding tasks, five attempts per agent on each. Handwork was rerun on ${displayDate}; the competitor run dates are listed below the table.` + close);
 html = html.replace(/(<TableBody id="benchmark-rows">)([\s\S]*?)(<\/TableBody>)/, (_, open, body, close) => {
   let index = 0;
   const data = datasets.search;
@@ -98,7 +98,7 @@ html = html.replace(/(<TableBody id="benchmark-rows">)([\s\S]*?)(<\/TableBody>)/
   }) + close;
 });
 html = html.replace(/(<div className="benchmark-notes"><p>)[\s\S]*?(<\/p>)/,
-  (_, open, close) => open + `We kept every result, including failures. OpenCode and Codex ran on September 18-19, and Claude Code on October 4, 2026. The older Handwork results remain in the archived reports.` + close);
+  (_, open, close) => open + `We kept every result, including failures. OpenCode and Codex ran on September 18-19, and Claude Code on October 4, 2026. Freehand began on December 6, 2026. The older Handwork results remain in the archived reports.` + close);
 html = html.replace('Handwork, OpenCode, and Codex used GPT-6 Astra with low reasoning and a 272,000 token context limit.',
   'Handwork, OpenCode, and Codex used GPT-6 Astra with low reasoning. Recorded configurations and context settings are in the linked method reports.');
 html = html.replace('Read the fresh comparison report ', 'Read the dated comparison report ');
@@ -159,7 +159,7 @@ if (timingReview.gaps.length) {
   lines.push('', 'The interruption and provider transport failures limit interpretation of the affected task. This series is a dated descriptive record, not a controlled claim of latency improvement.', '');
 }
 
-const exported = { schema_version: 1, date, comparison_order: ['handwork', 'opencode', 'codex', 'claude'],
+const exported = { schema_version: 1, date, comparison_order: ['handwork', 'opencode', 'codex', 'claude', 'freehand'],
   handwork: summary, method: { model: state.model, effort: state.effort,
   binary_sha256: state.binary_sha256, attempts_per_task: 5, budgets: state.budgets,
   historical_dates: { opencode: '2026-09-18/2026-09-19', codex: '2026-09-18/2026-09-19', claude: '2026-10-04' } },

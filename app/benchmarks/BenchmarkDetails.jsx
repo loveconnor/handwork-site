@@ -14,6 +14,8 @@ const series = readJson(seriesName);
 const rerun = rerunName ? readJson(rerunName) : null;
 
 const order = ["search", "pagination", "tenant-cache", "bullmq"];
+const freehandName = "freehand-2026-12-06";
+const freehand = readJson(freehandName);
 const comparisonKey = { search: "search", pagination: "pagination", "tenant-cache": "cache", bullmq: "bullmq" };
 
 const tasks = {
@@ -30,7 +32,7 @@ const tasks = {
   "tenant-cache": {
     name: "Authorization and cache",
     summary: "An 18-file TypeScript service where membership checks and cached responses can leak data between organizations. The fix spans authorization, cache isolation, and invalidation.",
-    scoring: "Fourteen private checks plus the existing regression suite. A fix that covers only some of them fails.",
+    scoring: "Eight groups of private checks plus the existing regression suite. A fix that covers only some of them fails.",
   },
   bullmq: {
     name: "BullMQ worker recovery",
@@ -58,7 +60,10 @@ const comparison = Object.fromEntries(order.map((task) => {
   const source = task === "tenant-cache" && rerun?.comparison?.[key] ? rerun.comparison[key] : series.comparison[key];
   return [task, source];
 }));
-const allValues = order.flatMap((task) => comparison[task].values.map((value, index) => ({ ...value, agent: series.comparison_order[index] })));
+const allValues = order.flatMap((task) => [
+  ...comparison[task].values.map((value, index) => ({ ...value, agent: series.comparison_order[index] })).filter(row => row.agent !== "freehand"),
+  { ...freehand.tasks[task], agent: "freehand" },
+]);
 const sum = (rows, key) => rows.reduce((total, row) => total + row[key], 0);
 const ours = allValues.filter((row) => row.agent === "handwork");
 const theirs = allValues.filter((row) => row.agent !== "handwork");
@@ -69,7 +74,7 @@ const [theirsLow, theirsHigh] = range(theirs);
 export function BenchmarkStats() {
   const stats = [
     { value: `${sum(ours, "fixes")}`, unit: `/ ${sum(ours, "attempts")}`, label: "Handwork attempts ended in a complete fix",
-      compare: `${sum(allValues, "fixes")} of ${sum(allValues, "attempts")} across all ${series.comparison_order.length} agents` },
+      compare: `${sum(allValues, "fixes")} of ${sum(allValues, "attempts")} across all ${new Set(allValues.map(row => row.agent)).size} agents` },
     { value: `${Math.round(oursLow)}-${Math.round(oursHigh)}`, unit: "MiB", label: "Handwork peak memory per task",
       compare: `${Math.round(theirsLow)}-${Math.round(theirsHigh)} MiB for the other agents` },
   ];
@@ -120,6 +125,7 @@ function AttemptRow({ label, note, attempts, budget }) {
 }
 
 const reports = [
+  [freehandName, "Freehand, December 2026", "GPT-6 Astra at low effort on all four tasks, with every attempt and the machine details."],
   [seriesName, "Handwork, all four tasks", "The dated Handwork series behind this page, with every attempt and the full method."],
   [rerunName, "Authorization and cache rerun", "The complete five-attempt rerun that supplies the authorization and cache row."],
   ["claude-code", "Claude Code, October 4", "Opus 5.5 at medium effort on the same four tasks, with its method and attempts."],
@@ -198,7 +204,7 @@ export default function BenchmarkDetails() {
       <section className="bm-section" aria-labelledby="limits-heading" id="limits">
         <SectionHead number="06" id="limits-heading" title="What these results don't show" />
         <ul className="bm-limits">
-          <li><strong>Models and dates differ.</strong> Handwork, OpenCode, and Codex used GPT-6 Astra at low effort; Claude Code used Opus 5.5 at medium effort, on a different day. This is not a pure harness comparison.</li>
+          <li><strong>Models and dates differ.</strong> Freehand, Handwork, OpenCode, and Codex used GPT-6 Astra at low effort. Claude Code used Opus 5.5 at medium effort. Freehand ran on an M5 Pro and the October Handwork series ran on an M4 Pro. This is not a pure harness comparison.</li>
           <li><strong>Four tasks is a small sample.</strong> Five attempts per task shows consistency on these problems, not an overall ranking.</li>
           <li><strong>These are not holdout tasks.</strong> They informed Handwork's development and now serve as regression coverage.</li>
           <li><strong>Each agent ran its own way.</strong> Instructions and native tools differ. In the September series, Handwork kept existing personal context, Codex ignored user rules, and OpenCode ran in pure mode.</li>

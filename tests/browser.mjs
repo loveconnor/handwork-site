@@ -5,6 +5,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { root } from '../scripts/prepare.mjs';
 import { reportNames } from '../app/benchmarks/reports.mjs';
+const freehand = JSON.parse(await readFile(new URL('../public/benchmarks/freehand-2026-12-06/summary.json', import.meta.url), 'utf8'));
 const claudeSummary = JSON.parse(await readFile(new URL('../public/benchmarks/claude-code/summary.json', import.meta.url), 'utf8'));
 const handworkRefresh = JSON.parse(await readFile(new URL('../public/benchmarks/handwork-2026-10-19/summary.json', import.meta.url), 'utf8'));
 const authCacheRefresh = JSON.parse(await readFile(new URL('../public/benchmarks/handwork-auth-cache-2026-10-19/summary.json', import.meta.url), 'utf8'));
@@ -52,7 +53,7 @@ try {
         assert.equal(Math.round(clothBounds.width), Math.round(bandBounds.width), 'Hero cloth spans the hero band');
         await expect(page.locator('.lp-title .hw-word > span').last()).toHaveCSS('opacity', '1', { timeout: 5000 });
         assert.match(await page.locator('.lp-title').evaluate(title => getComputedStyle(title).fontFamily), /^"?Geist"?,/, 'Display type uses Geist Sans');
-        assert.equal(await page.locator('.lp-memory li').count(), 4, 'Memory comparison lists all four agents');
+        assert.equal(await page.locator('.lp-memory li').count(), 5, 'Memory comparison lists all five agents');
         await expect(page.locator('.lp-download')).not.toHaveAttribute('data-platform', 'unknown');
       }
       if (route === '/benchmarks/') {
@@ -130,7 +131,11 @@ try {
     }, {}));
     const claude = claudeSummary[taskKeys[option]];
     const handwork = measuredHandwork(option);
-    assert.deepEqual(metricScales.fixes, [handwork.successes / handwork.attempts, 1, 1, claude.successes / claude.attempts], 'Completion bars show the measured pass rates');
+    assert.deepEqual(metricScales.fixes, [handwork.successes / handwork.attempts, 1, 1, claude.successes / claude.attempts, freehand.tasks[taskKeys[option]].fixes / 5], 'Completion bars show the measured pass rates');
+    const measuredFreehand = freehand.tasks[taskKeys[option]];
+    const freehandRow = page.getByRole('row', { name: /Freehand/ });
+    await expect(freehandRow).toContainText(measuredFreehand.rss.toFixed(1) + ' MiB');
+    await expect(freehandRow).toContainText(Math.round(measuredFreehand.inputTokens).toLocaleString('en-US'));
     const claudeRow = page.getByRole('row', { name: /Claude Code/ });
     const claudeText = await claudeRow.textContent();
     const expectedClaude = [
@@ -143,7 +148,7 @@ try {
     ];
     for (const expected of expectedClaude) assert.ok(claudeText.includes(expected), `${option}: Claude Code includes ${expected}`);
     for (const metric of ['fixes', 'time', 'toolCalls', 'inputTokens', 'outputTokens', 'rss']) {
-      assert.equal(metricScales[metric].length, 4, `${metric} compares all four agents`);
+      assert.equal(metricScales[metric].length, 5, `${metric} compares all five agents`);
       assert.equal(Math.max(...metricScales[metric]), 1, `${metric} scales against its largest value`);
       assert.ok(metricScales[metric].every(scale => scale >= 0 && scale <= 1), `${metric} bars stay within their tracks`);
     }

@@ -88,6 +88,8 @@ Handwork alone was refreshed on October 19, 2026 using the current ReleaseFast b
 
 Authorization/cache now uses the separate complete five-attempt cohort in `public/benchmarks/handwork-auth-cache-2026-10-19/`. All metrics in that row come from this cohort; the earlier four-task series remains unchanged. Regenerate into a new cohort with `node scripts/refresh-auth-cache.mjs /absolute/new-results-directory`.
 
+Freehand 0.1.3 used GPT-6 Astra at low effort for five attempts per task in December 2026. The dated report, individual outcomes, and combined five-agent export are in `public/benchmarks/freehand-2026-12-06/`.
+
 Site copy was reviewed against the Handwork native source, package version, provider and image documentation, the desktop README, and retained benchmark reports on October 19, 2026. The homepage explains the coding task first; detailed setup and permissions stay in Docs. Historical recordings and desktop download versions retain their original labels.
 
 Benchmark reports render from `public/benchmarks/*/REPORT.md` at `/benchmarks/<series>/` using `honestui/ai/markdown` and `honestui/prose.css`. The same template renders archived comparisons; the original Markdown and JSON exports remain downloadable. Static generation discovers report directories and includes their pages in the sitemap.

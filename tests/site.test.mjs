@@ -90,12 +90,12 @@ test('benchmark data and method are rendered without JavaScript', async () => {
   const html = await readFile(path.join(dist, 'benchmarks', 'index.html'), 'utf8');
   const refresh = JSON.parse(await readFile(path.join(root, 'public/benchmarks/handwork-2026-10-19/summary.json'), 'utf8'));
   for (const value of [`${refresh.handwork.search.median_success_seconds.toFixed(1)} s`, `${refresh.handwork.search.median_peak_mib.toFixed(1)} MiB`, "55.2 s","790.1 MiB","32.8 s","234.0 MiB","five attempts per task","kept every result", 'October 19, 2026', 'September 18-19']) assert.ok(html.toLowerCase().includes(value.toLowerCase()), value);
-  assert.equal((html.match(/data-metric="fixes"/g) || []).length, 4, 'every completed-fixes value has a comparison bar');
-  assert.equal((html.match(/data-metric="time"/g) || []).length, 4, 'every median-time value has a comparison bar');
-  assert.equal((html.match(/data-metric="toolCalls"/g) || []).length, 4, 'every tool-call value has a comparison bar');
-  assert.equal((html.match(/data-metric="inputTokens"/g) || []).length, 4, 'every input-token value has a comparison bar');
-  assert.equal((html.match(/data-metric="outputTokens"/g) || []).length, 4, 'every output-token value has a comparison bar');
-  assert.equal((html.match(/data-metric="rss"/g) || []).length, 4, 'every memory value has a comparison bar');
+  assert.equal((html.match(/data-metric="fixes"/g) || []).length, 5, 'every completed-fixes value has a comparison bar');
+  assert.equal((html.match(/data-metric="time"/g) || []).length, 5, 'every median-time value has a comparison bar');
+  assert.equal((html.match(/data-metric="toolCalls"/g) || []).length, 5, 'every tool-call value has a comparison bar');
+  assert.equal((html.match(/data-metric="inputTokens"/g) || []).length, 5, 'every input-token value has a comparison bar');
+  assert.equal((html.match(/data-metric="outputTokens"/g) || []).length, 5, 'every output-token value has a comparison bar');
+  assert.equal((html.match(/data-metric="rss"/g) || []).length, 5, 'every memory value has a comparison bar');
   assert.ok(html.includes('Claude Code') && html.includes('Opus 5.5 at medium effort'));
   assert.ok(html.includes('Different models and run dates limit the comparison.'));
   assert.match(html, /class="agent-logo" src="\/favicon\.svg" alt=""/, 'Handwork row uses the local mark');
@@ -126,4 +126,34 @@ test('production build requires an explicit site origin', () => {
   });
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /SITE_URL is required/);
+});
+
+test('Freehand comparison values reconcile to every scored attempt', async () => {
+  const source = await readFile(path.join(root, 'public', 'app.js'), 'utf8');
+  const data = JSON.parse(source.match(/const datasets = (\{[\s\S]*?\n\});/)[1]);
+  const report = JSON.parse(await readFile(path.join(dist, 'benchmarks/freehand-2026-12-06/summary.json'), 'utf8'));
+  const median = values => {
+    const sorted = [...values].sort((a, b) => a - b);
+    if (!sorted.length) return null;
+    return (sorted[Math.floor((sorted.length - 1) / 2)] + sorted[Math.floor(sorted.length / 2)]) / 2;
+  };
+  assert.equal(report.attempts.length, 20);
+  assert.equal(report.method.reasoning_effort, 'low');
+  for (const [task, metrics] of Object.entries(report.tasks)) {
+    const attempts = report.attempts.filter(row => row.task === task);
+    assert.deepEqual(attempts.map(row => row.attempt), [1, 2, 3, 4, 5]);
+    assert.ok(attempts.every(row => !row.success || row.model === 'gpt-6-astra'));
+    const successes = attempts.filter(row => row.success);
+    const mean = field => attempts.some(row => row[field] == null) ? null :
+      attempts.reduce((sum, row) => sum + row[field], 0) / attempts.length;
+    assert.deepEqual(metrics, {
+      attempts: attempts.length, fixes: successes.length, time: median(successes.map(row => row.duration_s)),
+      rss: median(attempts.map(row => row.peak_agent_rss_bytes / 2 ** 20)), toolCalls: mean('tool_calls'),
+      inputTokens: mean('input_tokens'), outputTokens: mean('output_tokens'),
+    });
+    const key = task === 'tenant-cache' ? 'cache' : task;
+    assert.deepEqual(data[key].values[4], metrics);
+  }
+  const home = await readFile(path.join(dist, 'index.html'), 'utf8');
+  assert.ok(home.includes('Freehand') && home.includes(report.tasks.search.rss.toFixed(1) + ' MiB'));
 });
